@@ -1,8 +1,5 @@
 # Story_Evaluation
 
-
-markdown# Story Evaluation Metrics
-
 ## Core Evaluation Metrics (LLM-Based)
 
 |     | Metric     | Proposed Scale | Group | Supporting Sources |
@@ -144,6 +141,7 @@ Following Chhun et al. (2022), coherence measures how much the story makes sense
 - Flashbacks or time jumps are clearly indicated
 
 #### Sample Coherence Evaluation Prompt
+
 ```txt
 You are evaluating the COHERENCE of a story. Coherence measures how much the story makes sense overall.
 
@@ -609,10 +607,11 @@ This system evaluates detective stories using LLM-based assessment across 8 metr
 
 #### Two-File Structure
 
-**prompts.json** - Stores all evaluation prompts with versioning
+**prompts.json** - Stores all evaluation prompts with versioning  
 **results.json** - Stores all evaluation results with full traceability
 
 This separation allows:
+
 - Prompt refinement without losing historical results
 - Tracking which prompt version generated which scores
 - A/B testing different prompt formulations
@@ -665,43 +664,93 @@ Stores evaluation prompts with versioning and tracking.
 
 **Fields:**
 
-- `uid` - Unique identifier for the prompt (e.g., "prompt_001")
+- `uid` - Unique identifier for the prompt (e.g., "prompt_a3f2b1c4") - hash-based, human-readable
 - `group` - Group number (1-4)
-- `metrics` - List of metrics evaluated by this prompt
+- `metrics` - List of metrics evaluated by this prompt (e.g., ["coherence", "relevance"])
 - `prompt_text` - The full prompt text sent to the LLM
 - `notes` - Documentation of changes, hypotheses, or observations
-- `created_at` - ISO timestamp of prompt creation
-- `modified_at` - ISO timestamp of last modification
+- `created_at` - ISO timestamp of prompt creation (UTC)
+- `modified_at` - ISO timestamp of last modification (UTC)
 
-**Purpose:** Maintains prompt history and enables tracking which prompt version was used for each evaluation.
+**Purpose:** Maintains prompt history and enables tracking which prompt version was used for each evaluation. Duplicate prompts (exact text match) are automatically detected and prevented - the existing prompt's UID is returned instead.
+
+**Example Structure:**
+
+```JSON
+    {
+      "uid": "prompt_a3f2b1c4",
+      "group": 2,
+      "metrics": ["coherence", "logicality"],
+      "prompt_text": "Evaluate the following detective story for coherence and logicality...",
+      "notes": "Initial prompt for Group 2 structural integrity metrics",
+      "created_at": "2025-11-03T10:30:00Z",
+      "modified_at": "2025-11-03T10:30:00Z"
+    }
+```
 
 #### results.json
 
-Stores all evaluation results with full traceability.
+Stores all evaluation results with full traceability. Each result represents **one story evaluated with one prompt**.
 
 **Fields:**
 
-- `story_uid` - Unique identifier for the evaluated story
-- `timestamp` - ISO timestamp of evaluation
+- `story_id` - Identifier for the evaluated story (from detective_stories.json)
+- `timestamp` - ISO timestamp of evaluation (UTC)
 - `model` - LLM model used (e.g., "llama3.1:8b")
-- `groups_tested` - List of group numbers evaluated (e.g., [1, 2, 3, 4])
-- `group_1` through `group_4` - Nested objects containing:
-  - `prompt_uid` - Reference to the prompt used
-  - Metric scores with score, justification, and issues
+- `temperature` - Temperature parameter used for generation
+- `prompt_uid` - Reference to the prompt used (links to prompts.json)
+- `metrics_evaluated` - List of metrics that were evaluated (from prompt's metrics field)
+- `results` - Object containing metric evaluations, keyed by metric name. Each metric contains: `score`, `justification`, `issues`
+- `invalid_responses` - Count of invalid/unparseable metric responses
+- `notes` - List of notes/warnings about the evaluation (e.g., parsing errors)
+- `llm_raw_response` - Full raw text response from LLM (for debugging)
+- `error` - Error message if evaluation failed, null otherwise
+- `attempts` - Number of LLM call attempts made (includes retries)
 
-**Purpose:** Comprehensive record of all evaluations with ability to append indefinitely.
+**Purpose:** Comprehensive record of all evaluations with ability to append indefinitely. Supports multiple stories tested against multiple prompts.
+
+**Example Structure:**
+
+```JSON
+    {
+      "story_id": 102,
+      "timestamp": "2025-11-03T14:25:30Z",
+      "model": "llama3.1:8b",
+      "temperature": 0.7,
+      "prompt_uid": "prompt_a3f2b1c4",
+      "metrics_evaluated": ["coherence", "logicality"],
+      "results": {
+        "coherence": {
+          "score": 8,
+          "justification": "The story maintains strong logical flow with clear cause-and-effect relationships. Character motivations remain consistent throughout.",
+          "issues": ["Minor timeline inconsistency in Act 2"]
+        },
+        "logicality": {
+          "score": 7,
+          "justification": "Causal reasoning is generally sound. The detective's deductions follow logically from evidence presented.",
+          "issues": ["One piece of evidence appears contradictory", "Resolution relies on convenient coincidence"]
+        }
+      },
+      "invalid_responses": 0,
+      "notes": [],
+      "llm_raw_response": "{\"coherence\": {\"score\": 8, ...}}",
+      "error": null,
+      "attempts": 1
+    }
+```
 
 ### Evaluation Process
 
-1. Load prompt from prompts.json using prompt UID
-2. Send story + prompt to Ollama LLM
-3. Parse JSON response from LLM
-4. Append result to results.json with:
-   - Story identifier
-   - Timestamp
-   - Model used
-   - Prompt UID reference
-   - All metric scores
+1. **Select Stories**: Choose stories from corpus by ID or randomly
+2. **Select Prompts**: Choose prompts by UID from prompts.json
+3. **Run Experiment**: For each story × prompt combination:
+   - Format story text (title, premise, detective, events)
+   - Combine prompt text with story
+   - Send to Ollama LLM with JSON format request
+   - Parse JSON response and validate metrics
+   - Save result immediately (checkpoint)
+   - Retry with exponential backoff on failure (max 5 attempts)
+4. **Store Results**: Append to results.json with full traceability
 
 ### Design Rationale
 
@@ -710,47 +759,207 @@ Stores all evaluation results with full traceability.
 - Prompts change during development (A/B testing, refinement)
 - Results are permanent records tied to specific prompt versions
 - Enables analysis of how prompt changes affect scores
+- Prevents accidental modification of historical data
 
-#### Why Group Metrics?
+#### Why Store Each Story×Prompt Separately?
 
-- Reduces API calls from 8 to 4 per story
-- Groups related evaluation focuses (surface quality vs. narrative impact)
-- More efficient use of context window
-- Faster evaluation pipeline
+- Flexible experimentation - test any combination of stories and prompts
+- Granular failure handling - one failed evaluation doesn't lose others
+- Easy to query specific story or prompt results
+- Supports incremental evaluation (add more stories/prompts over time)
 
-#### Why Track Prompt UIDs?
+#### Why Track Invalid Responses?
 
-- Reproducibility - know exactly which prompt generated which scores
-- Comparison - evaluate if prompt changes improve correlation with human judgment
-- Documentation - maintain history of prompt evolution
+- Monitor LLM output quality
+- Identify problematic prompts that produce unparseable responses
+- Debug metric validation issues
+- Track reliability across different models
+
+#### Why Store Raw LLM Response?
+
+- Debug parsing issues
+- Analyze LLM behavior
+- Re-parse responses if validation logic changes
+- Audit trail for quality assurance
+
+### Implementation Classes
+
+#### StorySelector
+
+Manages story selection from detective_stories.json corpus.
+
+**Methods:**
+
+- `select_by_ids(story_ids, max_stories)` - Select specific stories
+- `select_random(n, seed, max_stories)` - Random selection with seed
+- `select_all(max_stories)` - Get all stories with optional limit
+- `get_all_story_ids()` - List available IDs
+- `get_story_by_id(story_id)` - Retrieve single story
+
+**Features:**
+
+- Warns and skips invalid IDs
+- Supports reproducible random selection
+- Full story objects returned (not just IDs)
+
+#### PromptManager
+
+Manages prompt creation, updating, and retrieval.
+
+**Methods:**
+
+- `add_prompt(group, metrics, prompt_text, notes)` - Create new prompt
+- `update_prompt(uid, **kwargs)` - Modify existing prompt
+- `delete_prompt(uid)` - Remove prompt
+- `get_prompt_by_uid(uid)` - Retrieve specific prompt
+- `get_prompts_by_group(group)` - Get all prompts in a group
+- `get_prompts_by_metric(metric)` - Get prompts evaluating a metric
+
+**Features:**
+
+- Automatic duplicate detection (exact text match)
+- Returns existing UID if duplicate found
+- Human-readable hash-based UIDs
+- Auto-updates `modified_at` timestamp
+- Validates metrics against standard set (warnings for custom metrics)
+- Auto-saves by default
+
+#### ExperimentRunner
+
+Orchestrates evaluation experiments with full error handling.
+
+**Methods:**
+
+- `run_experiment(story_ids, stories, prompt_uids, save_checkpoints, max_retries)` - Run evaluations
+- `get_results_summary()` - Get statistics about all results
+- `get_results_for_story(story_id)` - Filter results by story
+- `get_results_for_prompt(prompt_uid)` - Filter results by prompt
+
+**Features:**
+
+- Evaluates multiple stories with multiple prompts (N×M combinations)
+- Exponential backoff retry logic (max 5 attempts)
+- Checkpoint saving after each LLM response
+- Comprehensive error handling and logging
+- JSON response parsing and validation
+- Invalid response counting and tracking
+- Progress reporting during experiments
+- Configurable temperature parameter
 
 ### LLM Configuration
 
 **Recommended Model:** llama3.1:8b
+
 - Context window: 131K tokens (verified)
 - Sufficient for prompt + story (~7K tokens total)
 - Good balance of quality and speed for shared server
 
 **Alternative Models Available:**
+
 - qwen3:14b (40K context, larger model)
 - qwen3:4b (262K context, faster but smaller)
 
-### Output Format
+### Expected LLM Output Format
 
-All LLM responses must return valid JSON:
-```json
-{
-  "score": ,
-  "justification": "<2-3 sentences with examples>",
-  "issues": ["", "", ""] or []
-}
+All prompts must instruct the LLM to return valid JSON in this format:
+
+```JSON
+    {
+      "metric_name_1": {
+        "score": 8,
+        "justification": "2-3 sentences with specific examples from the story",
+        "issues": ["specific issue 1", "specific issue 2"]
+      },
+      "metric_name_2": {
+        "score": 6,
+        "justification": "...",
+        "issues": []
+      }
+    }
 ```
 
 This enables:
+
 - Automated parsing and storage
 - Consistent data structure
 - Easy aggregation and analysis
 - No manual post-processing required
+
+### Error Handling
+
+#### Retry Strategy
+
+- Max 5 attempts per LLM call
+- Exponential backoff: 2, 4, 8, 16, 32 seconds
+- Checkpoint saved after each successful response
+- Failed evaluations recorded with error message
+
+#### Invalid Response Handling
+
+When LLM returns unparseable or incomplete data:
+
+- Count incremented in `invalid_responses`
+- Specific issues logged in `notes` array
+- Partial results saved if some metrics are valid
+- Raw response stored for debugging
+
+#### Metric Validation
+
+Each metric response is validated for:
+
+- Presence of required fields (score, justification, issues)
+- Score is numeric
+- Issues is a list (converted if single string)
+- Missing or invalid metrics increment invalid count
+
+### Usage Example
+
+```Python
+    from story_selector import StorySelector
+    from prompt_manager import PromptManager
+    from experiment_runner import ExperimentRunner
+    
+    # Initialize components
+    selector = StorySelector('./data/detective_stories.json')
+    manager = PromptManager('./data/prompts.json')
+    
+    # Create a prompt
+    prompt = manager.add_prompt(
+        group=2,
+        metrics=["coherence", "logicality"],
+        prompt_text="Evaluate this detective story. Return JSON with format: {...}",
+        notes="Initial Group 2 prompt"
+    )
+    
+    # Run experiment
+    runner = ExperimentRunner(
+        model='llama3.1:8b',
+        temperature=0.7,
+        story_selector=selector,
+        prompt_manager=manager
+    )
+    
+    results = runner.run_experiment(
+        story_ids=[102, 301, 558],
+        prompt_uids=[prompt['uid']]
+    )
+    
+    # Get summary
+    summary = runner.get_results_summary()
+```
+
+### Data Analysis
+
+Results can be analyzed by:
+
+- Story ID - Compare how different prompts evaluate the same story
+- Prompt UID - Compare how a prompt performs across different stories
+- Metric - Aggregate scores for specific evaluation criteria
+- Model - Compare different LLM models
+- Temperature - Analyze impact of generation parameters
+- Timestamp - Track evaluation history over time
+
+The flat structure of results.json enables easy filtering, aggregation, and statistical analysis in tools like pandas or directly with JSON queries.
 
 ## Sources
 
