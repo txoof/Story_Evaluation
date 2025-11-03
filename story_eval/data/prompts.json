@@ -1,0 +1,122 @@
+[
+  {
+    "uid": "prompt_g1_rubric",
+    "group": 1,
+    "type": "rubric-based",
+    "metrics": ["fluency"],
+    "prompt_text": "Evaluate the following detective story for fluency.\n\nFluency measures grammatical correctness, natural flow, readability, and technical writing quality.\n\nProvide your evaluation in JSON format:\n\n{\n  \"fluency\": {\n    \"score\": <0-10>,\n    \"justification\": \"<2-3 sentences explaining the score with specific examples>\",\n    \"issues\": [\"<specific issue 1>\", \"<specific issue 2>\", \"<specific issue 3>\"]\n  }\n}\n\nUse the 0-10 scale:\n- 9-10: Excellent - No grammatical errors, flows naturally\n- 7-8: Good - Minor issues, generally readable\n- 5-6: Moderate - Noticeable problems but understandable\n- 3-4: Weak - Frequent errors affecting readability\n- 1-2: Poor - Significant grammatical problems\n- 0: Failing - Nearly unreadable\n\nIf there are no issues, use an empty list: \"issues\": []\n\nSTORY TO EVALUATE:",
+    "notes": "Initial baseline prompt for fluency",
+    "created_at": "2025-11-03T12:08:02.135946Z",
+    "modified_at": "2025-11-03T12:08:02.135946Z"
+  },
+  {
+    "uid": "prompt_g1_fewshot",
+    "group": 1,
+    "type": "few-shot",
+    "metrics": ["fluency"],
+    "prompt_text": "Evaluate the following detective story for fluency. Fluency measures grammatical correctness, natural flow, readability, and technical writing quality.\n\nHere are example evaluations:\n\nEXAMPLE 1:\nStory: \"The detective walked slow to the crime scene. He seen the victim laying on the ground, blood everywhere. 'This is bad' he thought to himself.\"\nEvaluation:\n{\n  \"fluency\": {\n    \"score\": 3,\n    \"justification\": \"Multiple grammatical errors including incorrect verb forms (walked slow, he seen, laying instead of lying). Sentence structure is choppy and unnatural. Readability is significantly impacted.\",\n    \"issues\": [\"Incorrect adverb usage (slow vs slowly)\", \"Wrong verb form (seen vs saw)\", \"Incorrect participle (laying vs lying)\"]\n  }\n}\n\nEXAMPLE 2:\nStory: \"Detective Morrison examined the evidence with practiced precision. The room told a story of violence, yet something felt deliberately staged. She documented each detail, knowing that overlooked minutiae often proved decisive.\"\nEvaluation:\n{\n  \"fluency\": {\n    \"score\": 9,\n    \"justification\": \"Excellent grammatical structure with varied sentence patterns. Natural flow with sophisticated vocabulary appropriate for detective fiction. No technical errors detected.\",\n    \"issues\": []\n  }\n}\n\nNow evaluate this story using the same 0-10 scale and JSON format:\n\nSTORY TO EVALUATE:",
+    "notes": "Few-shot version with positive and negative examples for fluency",
+    "created_at": "2025-11-03T16:00:00.000000Z",
+    "modified_at": "2025-11-03T16:00:00.000000Z"
+  },
+  {
+    "uid": "prompt_g1_cot",
+    "group": 1,
+    "type": "chain-of-thought",
+    "metrics": ["fluency"],
+    "prompt_text": "Evaluate the following detective story for fluency. Fluency measures grammatical correctness, natural flow, readability, and technical writing quality.\n\nAnalyze step-by-step:\n\nSTEP 1: GRAMMAR CHECK\nIdentify any grammatical errors (verb tense, subject-verb agreement, article usage, fragments, run-ons).\n\nSTEP 2: FLOW ANALYSIS\nAssess sentence transitions, variety in structure, and natural word choice.\n\nSTEP 3: READABILITY ASSESSMENT\nEvaluate clarity, vocabulary appropriateness, and narrative voice consistency.\n\nSTEP 4: TECHNICAL REVIEW\nCheck punctuation, capitalization, formatting, and typos.\n\nSTEP 5: FINAL SCORING\nBased on your analysis, assign a score 0-10 and provide justification.\n\nProvide your evaluation in JSON format:\n\n{\n  \"fluency\": {\n    \"score\": <0-10>,\n    \"justification\": \"<2-3 sentences explaining the score with specific examples>\",\n    \"issues\": [\"<specific issue 1>\", \"<specific issue 2>\", \"<specific issue 3>\"]\n  }\n}\n\nIf there are no issues, use an empty list: \"issues\": []\n\nSTORY TO EVALUATE:",
+    "notes": "Chain-of-thought version with explicit reasoning steps for fluency",
+    "created_at": "2025-11-03T16:00:00.000000Z",
+    "modified_at": "2025-11-03T16:00:00.000000Z"
+  },
+  {
+    "uid": "prompt_g2_rubric",
+    "group": 2,
+    "type": "rubric-based",
+    "metrics": ["coherence", "logicality"],
+    "prompt_text": "Evaluate the following detective story for coherence and logicality.\n\nCoherence measures logical consistency, cause-effect relationships, character/setting consistency, and temporal flow.\n\nLogicality measures causal reasoning, temporal dependencies, adherence to commonsense, and absence of contradictions.\n\nProvide your evaluation in JSON format:\n\n{\n  \"coherence\": {\n    \"score\": <0-10>,\n    \"justification\": \"<2-3 sentences with specific examples>\",\n    \"issues\": [\"<issue 1>\", \"<issue 2>\", \"<issue 3>\"]\n  },\n  \"logicality\": {\n    \"score\": <0-10>,\n    \"justification\": \"<2-3 sentences with specific examples>\",\n    \"issues\": [\"<issue 1>\", \"<issue 2>\", \"<issue 3>\"]\n  }\n}\n\nUse the 0-10 scale:\n- 9-10: Excellent - Strong logical consistency, clear causality\n- 7-8: Good - Minor inconsistencies, generally logical\n- 5-6: Moderate - Some confusion but followable\n- 3-4: Weak - Frequent logical problems\n- 1-2: Poor - Significant contradictions\n- 0: Failing - Completely incoherent\n\nIf there are no issues, use an empty list: \"issues\": []\n\nSTORY TO EVALUATE:",
+    "notes": "Initial baseline prompt for coherence, logicality",
+    "created_at": "2025-11-03T12:11:25.629643Z",
+    "modified_at": "2025-11-03T12:11:25.629643Z"
+  },
+  {
+    "uid": "prompt_g2_fewshot",
+    "group": 2,
+    "type": "few-shot",
+    "metrics": ["coherence", "logicality"],
+    "prompt_text": "Evaluate the following detective story for coherence and logicality.\n\nCoherence measures logical consistency and narrative flow. Logicality measures causal reasoning and absence of contradictions.\n\nHere are example evaluations:\n\nEXAMPLE 1:\nStory: \"The detective found the victim at noon. The autopsy showed he died at 3 PM that same day. The detective arrested the suspect based on the noon evidence.\"\nEvaluation:\n{\n  \"coherence\": {\n    \"score\": 2,\n    \"justification\": \"Major temporal contradiction: victim found at noon but died at 3 PM creates impossible timeline. Story progression breaks basic logic.\",\n    \"issues\": [\"Temporal impossibility: death occurs after discovery\", \"No acknowledgment of contradiction\"]\n  },\n  \"logicality\": {\n    \"score\": 1,\n    \"justification\": \"Violates basic causality and temporal logic. Events occur in impossible sequence with no explanation or acknowledgment.\",\n    \"issues\": [\"Causal impossibility: effect precedes cause\", \"Defies commonsense time constraints\"]\n  }\n}\n\nEXAMPLE 2:\nStory: \"Holmes examined the locked door. The killer must have entered through the window, he reasoned, noting the muddy footprints leading from the garden. He checked the window latch - recently forced. The victim's position confirmed his theory: she had turned toward the window when surprised.\"\nEvaluation:\n{\n  \"coherence\": {\n    \"score\": 9,\n    \"justification\": \"Clear logical progression from observation to deduction. All elements connect coherently: locked door, forced window, muddy prints, victim position. Setting and clues maintain perfect consistency.\",\n    \"issues\": []\n  },\n  \"logicality\": {\n    \"score\": 9,\n    \"justification\": \"Sound causal reasoning: footprints suggest entry route, forced latch confirms method, victim position validates theory. Temporal sequence is logical and follows commonsense.\",\n    \"issues\": []\n  }\n}\n\nNow evaluate this story using the same 0-10 scale and JSON format:\n\nSTORY TO EVALUATE:",
+    "notes": "Few-shot version with contrasting examples for coherence and logicality",
+    "created_at": "2025-11-03T16:00:00.000000Z",
+    "modified_at": "2025-11-03T16:00:00.000000Z"
+  },
+  {
+    "uid": "prompt_g2_cot",
+    "group": 2,
+    "type": "chain-of-thought",
+    "metrics": ["coherence", "logicality"],
+    "prompt_text": "Evaluate the following detective story for coherence and logicality.\n\nAnalyze step-by-step:\n\nFOR COHERENCE:\nSTEP 1: Check if events follow a logical sequence without contradictions\nSTEP 2: Verify cause-effect relationships are clear and believable\nSTEP 3: Confirm setting and character details remain consistent\nSTEP 4: Assess temporal progression and chronological order\n\nFOR LOGICALITY:\nSTEP 1: Examine causal relationships between events\nSTEP 2: Verify temporal dependencies are properly ordered\nSTEP 3: Check adherence to commonsense and real-world rules\nSTEP 4: Identify any logic conflicts or contradictions\n\nSTEP 5: FINAL SCORING\nBased on your analysis, assign scores 0-10 for both metrics.\n\nProvide your evaluation in JSON format:\n\n{\n  \"coherence\": {\n    \"score\": <0-10>,\n    \"justification\": \"<2-3 sentences with specific examples>\",\n    \"issues\": [\"<issue 1>\", \"<issue 2>\", \"<issue 3>\"]\n  },\n  \"logicality\": {\n    \"score\": <0-10>,\n    \"justification\": \"<2-3 sentences with specific examples>\",\n    \"issues\": [\"<issue 1>\", \"<issue 2>\", \"<issue 3>\"]\n  }\n}\n\nIf there are no issues, use an empty list: \"issues\": []\n\nSTORY TO EVALUATE:",
+    "notes": "Chain-of-thought version with structured analysis steps for coherence and logicality",
+    "created_at": "2025-11-03T16:00:00.000000Z",
+    "modified_at": "2025-11-03T16:00:00.000000Z"
+  },
+  {
+    "uid": "prompt_g3_rubric",
+    "group": 3,
+    "type": "rubric-based",
+    "metrics": ["relevance", "empathy"],
+    "prompt_text": "Evaluate the following detective story for relevance and empathy.\n\nRelevance measures how well the story adheres to detective genre conventions, mystery structure, and maintains thematic consistency.\n\nEmpathy measures clarity of character emotions, believability of reactions, and understandability of motivations.\n\nProvide your evaluation in JSON format:\n\n{\n  \"relevance\": {\n    \"score\": <0-10>,\n    \"justification\": \"<2-3 sentences with specific examples>\",\n    \"issues\": [\"<issue 1>\", \"<issue 2>\", \"<issue 3>\"]\n  },\n  \"empathy\": {\n    \"score\": <0-10>,\n    \"justification\": \"<2-3 sentences with specific examples>\",\n    \"issues\": [\"<issue 1>\", \"<issue 2>\", \"<issue 3>\"]\n  }\n}\n\nUse the 0-10 scale:\n- 9-10: Excellent - Strong genre adherence, clear emotions\n- 7-8: Good - Fits genre well, emotions mostly clear\n- 5-6: Moderate - Some genre elements, basic emotional connection\n- 3-4: Weak - Weak genre fit or unclear emotions\n- 1-2: Poor - Barely fits genre or no emotional clarity\n- 0: Failing - Not a detective story or no emotional content\n\nIf there are no issues, use an empty list: \"issues\": []\n\nSTORY TO EVALUATE:",
+    "notes": "Initial baseline prompt for relevance, empathy",
+    "created_at": "2025-11-03T12:15:16.096877Z",
+    "modified_at": "2025-11-03T12:15:16.096877Z"
+  },
+  {
+    "uid": "prompt_g3_fewshot",
+    "group": 3,
+    "type": "few-shot",
+    "metrics": ["relevance", "empathy"],
+    "prompt_text": "Evaluate the following detective story for relevance and empathy.\n\nRelevance measures detective genre adherence. Empathy measures emotional clarity and character connection.\n\nHere are example evaluations:\n\nEXAMPLE 1:\nStory: \"Sarah loved flowers. She planted roses every spring. The garden was beautiful. One day she went to the market and bought vegetables.\"\nEvaluation:\n{\n  \"relevance\": {\n    \"score\": 0,\n    \"justification\": \"No detective elements whatsoever. No mystery, investigation, crime, or clues. This is a slice-of-life vignette, not a detective story.\",\n    \"issues\": [\"No mystery or crime\", \"No detective or investigator\", \"No genre-appropriate structure\"]\n  },\n  \"empathy\": {\n    \"score\": 3,\n    \"justification\": \"Character exists but emotional content is minimal. Sarah's love of flowers is stated but not explored. No depth to feelings or motivations.\",\n    \"issues\": [\"Shallow emotional development\", \"No meaningful character reactions\"]\n  }\n}\n\nEXAMPLE 2:\nStory: \"Detective Chen stared at the threatening letter, hands trembling. Three days until the deadline. Her daughter's photo was attached - taken yesterday at school. She fought back tears, knowing protocol demanded she recuse herself. But how could she trust anyone else with her child's life? She picked up the phone, then set it down. The choice paralyzed her: mother or detective. She couldn't be both.\"\nEvaluation:\n{\n  \"relevance\": {\n    \"score\": 8,\n    \"justification\": \"Strong detective genre elements: crime (kidnapping threat), investigator protagonist, mystery setup, investigation dilemma. Missing actual clue analysis or resolution, but clearly detective fiction.\",\n    \"issues\": [\"No investigation shown yet, only setup\"]\n  },\n  \"empathy\": {\n    \"score\": 9,\n    \"justification\": \"Rich emotional content with clear internal conflict. Mother's fear and professional duty create believable tension. Physical reactions (trembling hands, fighting tears) and psychological paralysis effectively convey her emotional state.\",\n    \"issues\": []\n  }\n}\n\nNow evaluate this story using the same 0-10 scale and JSON format:\n\nSTORY TO EVALUATE:",
+    "notes": "Few-shot version with contrasting examples for relevance and empathy",
+    "created_at": "2025-11-03T16:00:00.000000Z",
+    "modified_at": "2025-11-03T16:00:00.000000Z"
+  },
+  {
+    "uid": "prompt_g3_cot",
+    "group": 3,
+    "type": "chain-of-thought",
+    "metrics": ["relevance", "empathy"],
+    "prompt_text": "Evaluate the following detective story for relevance and empathy.\n\nAnalyze step-by-step:\n\nFOR RELEVANCE:\nSTEP 1: Identify detective genre elements (mystery, crime, investigator, clues)\nSTEP 2: Assess mystery structure (setup, investigation, resolution)\nSTEP 3: Check thematic consistency with detective fiction\nSTEP 4: Evaluate overall genre adherence\n\nFOR EMPATHY:\nSTEP 1: Identify character emotions and how they are conveyed\nSTEP 2: Assess believability of emotional reactions\nSTEP 3: Evaluate clarity of character motivations\nSTEP 4: Check if sufficient emotional context is provided\n\nSTEP 5: FINAL SCORING\nBased on your analysis, assign scores 0-10 for both metrics.\n\nProvide your evaluation in JSON format:\n\n{\n  \"relevance\": {\n    \"score\": <0-10>,\n    \"justification\": \"<2-3 sentences with specific examples>\",\n    \"issues\": [\"<issue 1>\", \"<issue 2>\", \"<issue 3>\"]\n  },\n  \"empathy\": {\n    \"score\": <0-10>,\n    \"justification\": \"<2-3 sentences with specific examples>\",\n    \"issues\": [\"<issue 1>\", \"<issue 2>\", \"<issue 3>\"]\n  }\n}\n\nIf there are no issues, use an empty list: \"issues\": []\n\nSTORY TO EVALUATE:",
+    "notes": "Chain-of-thought version with structured analysis for relevance and empathy",
+    "created_at": "2025-11-03T16:00:00.000000Z",
+    "modified_at": "2025-11-03T16:00:00.000000Z"
+  },
+  {
+    "uid": "prompt_g4_rubric",
+    "group": 4,
+    "type": "rubric-based",
+    "metrics": ["surprise", "engagement", "complexity"],
+    "prompt_text": "Evaluate the following detective story for surprise, engagement, and complexity.\n\nSurprise measures whether the ending is predictable, if twists feel earned, and the balance of expected/unexpected elements.\n\nEngagement measures how well the story maintains interest, uses narrative hooks, manages pacing, and holds reader investment.\n\nComplexity measures depth of world-building, plot sophistication, character development, and descriptive richness.\n\nProvide your evaluation in JSON format:\n\n{\n  \"surprise\": {\n    \"score\": <0-10>,\n    \"justification\": \"<2-3 sentences with specific examples>\",\n    \"issues\": [\"<issue 1>\", \"<issue 2>\", \"<issue 3>\"]\n  },\n  \"engagement\": {\n    \"score\": <0-10>,\n    \"justification\": \"<2-3 sentences with specific examples>\",\n    \"issues\": [\"<issue 1>\", \"<issue 2>\", \"<issue 3>\"]\n  },\n  \"complexity\": {\n    \"score\": <0-10>,\n    \"justification\": \"<2-3 sentences with specific examples>\",\n    \"issues\": [\"<issue 1>\", \"<issue 2>\", \"<issue 3>\"]\n  }\n}\n\nUse the 0-10 scale:\n- 9-10: Excellent - Surprising twists, highly engaging, rich complexity\n- 7-8: Good - Some surprises, maintains interest, good depth\n- 5-6: Moderate - Somewhat predictable, moderately engaging, basic depth\n- 3-4: Weak - Very predictable, struggles to engage, shallow\n- 1-2: Poor - No surprises, boring, extremely simple\n- 0: Failing - Completely predictable, unengaging, no depth\n\nIf there are no issues, use an empty list: \"issues\": []\n\nSTORY TO EVALUATE:",
+    "notes": "Baseline prompt for reader impact",
+    "created_at": "2025-11-03T12:15:52.584835Z",
+    "modified_at": "2025-11-03T12:15:52.584835Z"
+  },
+  {
+    "uid": "prompt_g4_fewshot",
+    "group": 4,
+    "type": "few-shot",
+    "metrics": ["surprise", "engagement", "complexity"],
+    "prompt_text": "Evaluate the following detective story for surprise, engagement, and complexity.\n\nHere are example evaluations:\n\nEXAMPLE 1:\nStory: \"The butler did it. Detective Brown knew from the start. He arrested him. Case closed.\"\nEvaluation:\n{\n  \"surprise\": {\n    \"score\": 1,\n    \"justification\": \"Completely predictable cliche (butler as culprit). No twist, misdirection, or earned revelation. Ending is telegraphed immediately.\",\n    \"issues\": [\"Uses most obvious trope\", \"No setup for surprise\", \"Instant resolution removes tension\"]\n  },\n  \"engagement\": {\n    \"score\": 2,\n    \"justification\": \"No narrative hooks or buildup. Extremely rushed pacing eliminates suspense. No reason for reader to care about outcome.\",\n    \"issues\": [\"No tension or mystery\", \"Too brief to establish stakes\", \"No compelling elements\"]\n  },\n  \"complexity\": {\n    \"score\": 1,\n    \"justification\": \"Bare-bones plot with no development. Zero world-building, character depth, or descriptive detail. Simplistic to the extreme.\",\n    \"issues\": [\"No character development\", \"No setting details\", \"Single-layer plot\"]\n  }\n}\n\nEXAMPLE 2:\nStory: \"Inspector Reeves had suspected the widow from the beginning. But the fingerprints on the poison vial belonged to the doctor - her alibi. Yet why did she smile when he revealed this? Reeves realized: the doctor was left-handed. The vial's prints were from the right hand. She had worn the doctor's glove, counting on their affair to shield her. Her smile wasn't relief. It was triumph at her own cleverness, certain he'd never see it. He did.\"\nEvaluation:\n{\n  \"surprise\": {\n    \"score\": 8,\n    \"justification\": \"Solid twist with the glove revelation. Initial misdirection toward widow is subverted, then re-established through clever deduction. Smile as tell rather than relief is psychologically surprising.\",\n    \"issues\": [\"Resolution feels slightly compressed\"]\n  },\n  \"engagement\": {\n    \"score\": 8,\n    \"justification\": \"Strong hook with immediate suspicion, maintains tension through fingerprint revelation, accelerates with smile observation. Compact but effective pacing keeps reader invested.\",\n    \"issues\": [\"Very brief - could develop tension more\"]\n  },\n  \"complexity\": {\n    \"score\": 7,\n    \"justification\": \"Multi-layered plot: false lead, affair subplot, hand-dominance detail. Psychological depth in widow's confidence. Moderately sophisticated for the length.\",\n    \"issues\": [\"Limited world-building due to brevity\", \"Character backgrounds minimal\"]\n  }\n}\n\nNow evaluate this story using the same 0-10 scale and JSON format:\n\nSTORY TO EVALUATE:",
+    "notes": "Few-shot version with contrasting examples for surprise, engagement, and complexity",
+    "created_at": "2025-11-03T16:00:00.000000Z",
+    "modified_at": "2025-11-03T16:00:00.000000Z"
+  },
+  {
+    "uid": "prompt_g4_cot",
+    "group": 4,
+    "type": "chain-of-thought",
+    "metrics": ["surprise", "engagement", "complexity"],
+    "prompt_text": "Evaluate the following detective story for surprise, engagement, and complexity.\n\nAnalyze step-by-step:\n\nFOR SURPRISE:\nSTEP 1: Assess ending predictability - was it obvious or unexpected?\nSTEP 2: Check if surprises feel earned with adequate setup/foreshadowing\nSTEP 3: Evaluate balance between predictable and novel elements\nSTEP 4: Determine if plot twists enhance the narrative\n\nFOR ENGAGEMENT:\nSTEP 1: Identify narrative hooks and opening strength\nSTEP 2: Assess pacing and momentum throughout\nSTEP 3: Check if story maintains interest without lulls\nSTEP 4: Evaluate reader investment in outcomes\n\nFOR COMPLEXITY:\nSTEP 1: Examine world-building and setting depth\nSTEP 2: Assess plot structure sophistication\nSTEP 3: Evaluate character development and depth\nSTEP 4: Check descriptive richness and thematic layers\n\nSTEP 5: FINAL SCORING\nBased on your analysis, assign scores 0-10 for all three metrics.\n\nProvide your evaluation in JSON format:\n\n{\n  \"surprise\": {\n    \"score\": <0-10>,\n    \"justification\": \"<2-3 sentences with specific examples>\",\n    \"issues\": [\"<issue 1>\", \"<issue 2>\", \"<issue 3>\"]\n  },\n  \"engagement\": {\n    \"score\": <0-10>,\n    \"justification\": \"<2-3 sentences with specific examples>\",\n    \"issues\": [\"<issue 1>\", \"<issue 2>\", \"<issue 3>\"]\n  },\n  \"complexity\": {\n    \"score\": <0-10>,\n    \"justification\": \"<2-3 sentences with specific examples>\",\n    \"issues\": [\"<issue 1>\", \"<issue 2>\", \"<issue 3>\"]\n  }\n}\n\nIf there are no issues, use an empty list: \"issues\": []\n\nSTORY TO EVALUATE:",
+    "notes": "Chain-of-thought version with structured analysis for surprise, engagement, and complexity",
+    "created_at": "2025-11-03T16:00:00.000000Z",
+    "modified_at": "2025-11-03T16:00:00.000000Z"
+  }
+]
