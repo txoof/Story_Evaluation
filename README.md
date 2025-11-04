@@ -1,4 +1,29 @@
-# Story_Evaluation
+# Story_Evaluation <!--omit from toc-->
+- [Story\_Evaluation ](#story_evaluation-)
+  - [Core Evaluation Metrics (LLM-Based)](#core-evaluation-metrics-llm-based)
+  - [Metrics Evaluated](#metrics-evaluated)
+  - [Evaluation System Design Document](#evaluation-system-design-document)
+  - [Prompt Performance Analysis](#prompt-performance-analysis)
+  - [Software Documentation](#software-documentation)
+  - [Sources](#sources)
+
+This project presents a comparative analysis of three prompt engineering strategies for evaluating the quality of detective fiction. Using a corpus of 24 detective stories spanning reasonable, mediocre and degraded text I test weather large language models can discriminate between quality levels.
+
+The evaluation framework assess three types of prompts:
+
+- Rubric-based prompts: explicit scoring criteria and guidelines
+- Few-shot prompts; Example-driven evaluation with references
+- Chain-of-Thoght prompts: step-by-step reasoning processes
+
+Each prompt type evaluates stories across eight metrics organized into four groups: Surface-Level Quality (fluency), Structural Integrity (coherence, logicality), Genre and Emotional Resonance (relevance, empathy), and Reader Impact (surprise, engagement, complexity). The groups are used to limit API calls and maximize available tokens for story input. All evaluations use a standardized 0-10 scoring scale.
+
+The final analysis uses Cohen's d effect size calculations to assess the discrimination ability between different prompt types as well as the differences between "good" and "bad" (deliberately degraded stories). I investigate which metrics provide the strongest signals, how prompt design affects performance and the limitations of this approach.
+
+The findings reveal differences in metric sensitivity and the effectiveness of each prompt type. This raises questions about the effectiveness of this method for quality assessment systems.
+
+![Story 197 Evaluation](./story_eval/evaluation_report_good_assets/story_197_comparison.png)
+
+Figure 1: Sample evaluation showing metric scores across three prompt types for a high-quality detective story. The visualization demonstrates how different prompt engineering approaches produce varying assessments across eight narrative quality dimensions.
 
 ## Core Evaluation Metrics (LLM-Based)
 
@@ -662,6 +687,8 @@ Each metric returns:
 
 Stores evaluation prompts with versioning and tracking.
 
+EXAMPLE [`prompts.json`](./story_eval/data/prompts.json)
+
 **Fields:**
 
 - `uid` - Unique identifier for the prompt (e.g., "prompt_a3f2b1c4") - hash-based, human-readable
@@ -691,6 +718,8 @@ Stores evaluation prompts with versioning and tracking.
 #### results.json
 
 Stores all evaluation results with full traceability. Each result represents **one story evaluated with one prompt**.
+
+EXAMPLE [`results.json`](./story_eval/data/detective_stories_bad.json)
 
 **Fields:**
 
@@ -960,6 +989,377 @@ Results can be analyzed by:
 - Timestamp - Track evaluation history over time
 
 The flat structure of results.json enables easy filtering, aggregation, and statistical analysis in tools like pandas or directly with JSON queries.
+
+## Prompt Performance Analysis
+
+This analysis compares three prompt engineering approaches for assessing story quality over eight metrics: rubric-based, few-shot and chain-of-though. The goal is to discriminate the between high (good), mediocre (ok) and low (bad) quality detective stories.
+
+Corpus:
+
+- Good: 8 stories (IDs: 385, 219, 197, 411, 264, 256, 250, 226)
+- Ok: 8 stories (IDs: 7000-7003, 8000-8003)
+- Bad: 8 stories with severe quality issues (IDs: 5000-5003, 6000-6003)
+
+Total: 289 evaluations across all prompt types
+
+### Key Findings
+
+All prompt types successfully identified severely degraded stories with large effect sizes (average Cohen's d = 1.77). This shows an ability to classify good versus bad stories, but struggles to identify subtle quality differences (good versus ok, average d = 0.94).
+
+#### Sensitivity Rankings
+
+Most sensitive metrics across all prompt types (Good vs Bad):
+
+| Metric    | Good Mean | Bad Mean | Cohen's d | Notes                   |
+| --------- | --------- | -------- | --------- | ----------------------- |
+| Empathy   | 8.04      | 3.79     | 2.35      | Best overall            |
+| Fluency   | 9         | 5.58     | 2.16      | Strong across all types |
+| Coherence | 8.46      | 4.79     | 1.9       | Strong performance      |
+
+
+Least Sensitive metrics across all prompt types (Good vs Bad):
+
+| Metric     | Cohen's d | Notes            |
+| ---------- | --------- | ---------------- |
+| Complexity | 1.58      | Moderate ability |
+| Relevance  | 1.54      |                  |
+| Surprise   | 1.13      | Weakest overall  |
+
+#### Prompt Type Performance
+
+Rubric Based Prompts:
+
+- Best overall performer 5/8 metrics
+- Strongest coherence score (d = 2.7)
+
+| Metric         | Good | Bad | d        |
+| -------------- | ---- | --- | -------- |
+| **fluency**    | 9    | 5.5 | **2.06** |
+| coherence      | 8.4  | 4   | **2.7**  |
+| **logicality** | 8.6  | 3.2 | **2.51** |
+| relevance      | 9    | 5.4 | 1.84     |
+| **empathy**    | 8.5  | 3.8 | **2.42** |
+| surprise       | 7.5  | 5.2 | 1.17     |
+| engagement     | 8.6  | 4.8 | 1.66     |
+| **complexity** | 7.6  | 3.9 | **1.86** |
+
+Few-Shot Prompts:
+
+- Best at empathy (d = 2.46)
+
+| Metric      | Good | Bad | d        |
+| ----------- | ---- | --- | -------- |
+| fluency     | 9    | 5.5 | 2.06     |
+| coherence   | 8    | 4.6 | 1.55     |
+| logicality  | 8.2  | 4.1 | 1.62     |
+| relevance   | 9    | 6.2 | 1.43     |
+| **empathy** | 7.6  | 3.4 | **2.46** |
+| surprise    | 7.9  | 5.5 | 1.14     |
+| engagement  | 8.6  | 5.6 | 1.7      |
+| complexity  | 8.4  | 5.8 | 1.41     |
+
+Chain-of-Thought Prompts:
+
+- Best at fluency (d = 2.48) and engagement (d = 1.73)
+
+| Metric         | Good | Bad | d        |
+| -------------- | ---- | --- | -------- |
+| **fluency**    | 9    | 5.8 | **2.48** |
+| coherence      | 9    | 5.8 | 1.97     |
+| logicality     | 8    | 4.5 | 1.63     |
+| relevance      | 9    | 6.4 | 1.4      |
+| empathy        | 8    | 4.2 | 2.33     |
+| surprise       | 7.6  | 5.8 | 1.09     |
+| **engagement** | 8.8  | 5.9 | **1.73** |
+| complexity     | 8.2  | 5.4 | 1.75     |
+
+
+Variance in Cohen's d Across Prompt Types
+
+| Metric        | Rubric | Few-Shot | CoT  | Range | Variance   | Std Dev |
+| ------------- | ------ | -------- | ---- | ----- | ---------- | ------- |
+| **Coherence** | 2.7    | 1.55     | 1.97 | 1.15  | **0.2276** | 0.477   |
+| Logicality    | 2.51   | 1.62     | 1.63 | 0.89  | 0.1755     | 0.419   |
+| Relevance     | 1.84   | 1.43     | 1.4  | 0.44  | 0.0408     | 0.202   |
+| Fluency       | 2.06   | 2.06     | 2.48 | 0.41  | 0.0382     | 0.196   |
+| Complexity    | 1.86   | 1.41     | 1.75 | 0.45  | 0.0368     | 0.192   |
+| Empathy       | 2.42   | 2.46     | 2.33 | 0.13  | 0.0031     | 0.055   |
+| Surprise      | 1.17   | 1.14     | 1.09 | 0.08  | 0.0011     | 0.032   |
+| Engagement    | 1.66   | 1.7      | 1.73 | 0.07  | 0.0008     | 0.028   |
+
+#### Discrimination Capability
+
+This measures the ability to discriminate between good:ok, good:bad and ok:bad texts.
+
+Good vs Bad:
+
+- Average d = 1.77 (very large effect)
+- All metrics > 1.0
+- Reliably identifies degraded stories
+
+Good vs OK:
+
+- Average d = 0.94 (large effect)
+- System struggles with detecting nuanced quality assessment
+
+OK vs Bad:
+
+- Average d = 1.37 (very large effect)
+- Stronger than Good vs OK indicating OK stories are more similar to good stories.
+
+### Insights
+
+1. Good-Bad detection is much better than Good-OK detection indicating the system is appropriate for detecting "bad" stories with severe problems, but not sensitive enough making subtle improvements.
+2. Empathy detection is very high (d > 2.3) in all cases. Stories with poor overall structure always have low empathy scores indicating. This indicates that poor structure significantly impacts empathic connections.
+3. Prompt type matters significantly. Depending on the prompt coherence d values can range from 1.55 to 2.70.
+4. Rubric based prompts tend to out perform other prompt types on this limited test with 5/8 superior metrics.
+5. Coherence shows the hightest variance indicating that it is the most unreliable while engagement is quite stable.
+
+### Conclusions and Next Steps
+
+All prompts work fairly well for binary classification (good vs bad). This is acceptable for first-round coarse quality control. Empathy and fluency provide a reliably strong signal for quality (d > 2.2) and can be used as a strongly weighted metric for evaluation. 
+
+The system struggles with identifying subtle quality differences. Good versus OK quality differences are so small that they are not really meaningful. This system is not appropriate for more fine-grained ranking or detailed quality control. 
+
+Surprise and engagement often show weak signals (d < 1.2) and should not be considered reliable indicators when compared to the stronger signals of other metrics.
+
+This system is appropriate for a binary classification system for first-round go/no-go classifications. It should not be considered reliable beyond those metrics. A focus on fluency, coherence and empathy scores would be most appropriate for signaling quality. As no single prompt style appears to be significantly better, using an ensemble of all three prompt types would be a good strategy.
+
+Future improvements would include trying to improve surprise and engagement prompts with better criteria to get more consistent results. If possible, try hybrid few-shot + rubric based approaches to target the deficiencies in these prompts.
+
+
+### Visual References
+
+Good Story Examples
+
+![Story 197](./story_eval/evaluation_report_good_assets/story_197_comparison.png)
+![Story 385](./story_eval/evaluation_report_good_assets/story_385_comparison.png)
+
+OK Story Examples
+
+![Story 7000 - Adequate Fluency](./story_eval/evaluation_report_ok_assets/story_7000_comparison.png)
+![Story 8003 - Overall Adequate](./story_eval/evaluation_report_ok_assets/story_8003_comparison.png)
+
+Bad Story Examples
+
+![Story 5000 - Poor Fluency](./story_eval/evaluation_report_bad_assets/story_5000_comparison.png)
+![Story 6000 - Poor Empathy](./story_eval/evaluation_report_bad_assets/story_6000_comparison.png)
+
+
+## Software Documentation
+
+### story_eval.py
+
+**Purpose:** Run detective story experiments using language models to evaluate story comprehension and analysis.
+
+**Description:** This command-line tool processes detective stories through language models using various prompts, collects the results, and saves them for analysis. It supports story sampling, multiple models, and customizable experiment parameters.
+
+EXAMPLE [results.json](./story_eval/data/results_bad.json)
+
+#### Basic Usage
+
+```bash
+python story_eval.py <stories_file> <prompts_file> [options]
+```
+
+**Required Arguments:**
+
+- `stories` - Path to the JSON file containing detective stories
+- `prompts` - Path to the JSON file containing experiment prompts
+
+#### Common Options
+
+**Listing Information**
+
+- `-p, --list-prompts` - Display all available prompts with their IDs and descriptions
+- `-i, --list-ids` - Display all story IDs in the stories file
+- `--list-models` - Show all available language models on the server
+
+**Story Selection**
+
+- `-r N, --random-sample N` - Randomly select N stories from the collection
+- `-s SEED, --seed SEED` - Set random seed for reproducible sampling (default: 42)
+- `--ids ID [ID ...]` - Specify particular story IDs to process (space-separated)
+
+**Model Configuration**
+
+- `-m MODEL, --model MODEL` - Choose the language model (default: llama3.1:8b)
+- `-t TEMP, --temperature TEMP` - Set model temperature (default: 0.7)
+- `--timeout SECONDS` - Server connection timeout in seconds (default: 120)
+
+**Output**
+
+- `--results_path PATH` - Specify output file location (default: ./data/results_mmddyy-hhmm.json)
+
+#### Examples
+
+**List available prompts:**
+
+```bash
+python story_eval.py data/detective_stories.json data/prompts.json -p
+```
+
+**List all story IDs:**
+
+```bash
+python story_eval.py data/detective_stories.json data/prompts.json -i
+```
+
+**Run experiment with 8 random stories:**
+
+```bash
+python story_eval.py data/detective_stories.json data/prompts.json -r 8
+```
+
+**Run with specific model and temperature:**
+
+```bash
+python story_eval.py data/detective_stories.json data/prompts.json -m llama3.3:70b -t 0.5
+```
+
+**Process specific story IDs:**
+
+```bash
+python story_eval.py data/detective_stories.json data/prompts.json --ids 1 5 12 23
+```
+
+**Full experiment with custom output:**
+```bash
+python story_eval.py data/detective_stories.json data/prompts.json -r 10 -m llama3.3:70b --results_path ./results/experiment_01.json
+```
+
+#### Output
+
+Results are saved as JSON files containing:
+
+- Story IDs processed
+- Prompts used
+- Model responses
+- Metadata (timestamp, model, temperature, etc.)
+
+Default output location: `./data/results_mmddyy-hhmm.json`
+
+#### Error Handling
+
+**Common Errors:**
+
+- **File not found** - Verify stories and prompts file paths exist
+- **Connection timeout** - Check server connection and increase `--timeout` value
+- **Invalid sample size** - Requested sample size exceeds available stories
+
+**Server Connection:**
+
+If model listing fails, ensure you are connected to the BUas server.
+
+#### Notes
+
+- All story IDs will be processed if neither `-r` nor `--ids` is specified
+- Random sampling uses seed 42 by default for reproducibility
+- Results directory is created automatically if it doesn't exist
+
+### visualize.py
+
+**Purpose:** Generate comprehensive markdown reports with visualizations from story evaluation results.
+
+**Description:** This tool analyzes experiment results produced by story_eval.py and creates detailed reports including statistical tables, comparison charts, and sample story content. Reports are output as markdown files with accompanying visualization assets.
+
+EXAMPLE [`evaluation.md`](./story_eval/evaluation_report_bad.md)
+
+#### Basic Usage
+```bash
+python visualize.py <stories_file> <prompts_file> <results_file> [options]
+```
+
+**Required Arguments:**
+
+- `stories_path` - Path to the JSON file containing detective stories
+- `prompts_path` - Path to the JSON file containing experiment prompts
+- `results_path` - Path to the JSON file containing evaluation results
+
+#### Options
+
+**Output Configuration**
+
+- `-o FILENAME, --output FILENAME` - Specify output filename without extension (default: uses results filename)
+- `-r N, --random-events N` - Number of random story events to include in report (default: 1)
+
+#### Examples
+
+**Generate report with default settings:**
+
+```bash
+python visualize.py data/detective_stories.json data/prompts.json data/results_110425-1430.json
+```
+
+**Generate report with custom output name:**
+
+```bash
+python visualize.py data/detective_stories.json data/prompts.json data/results.json -o my_evaluation_report
+```
+
+**Include 3 random events per story:**
+
+```bash
+python visualize.py data/detective_stories.json data/prompts.json data/results.json -r 3
+```
+
+**No random events in report:**
+
+```bash
+python visualize.py data/detective_stories.json data/prompts.json data/results.json -r 0
+```
+
+#### Output Structure
+
+The tool generates two outputs:
+
+**Markdown Report:** `<output_filename>.md`
+
+- Story-by-story evaluation analysis
+- Statistical tables (means, standard deviations, counts)
+- Sample story events
+- Embedded visualization references
+
+**Assets Directory:** `<output_filename>_assets/`
+
+- PNG comparison charts for each story
+- One chart per story comparing metrics across prompt types
+
+#### Report Contents
+
+Each story section includes:
+
+1. **Story Header**
+   - Story title and ID
+   - Comparison chart showing all metrics
+2. **Sample Events** (if random-events > 0)
+   - Random consecutive events from the story
+3. **Statistical Tables**
+   - Mean scores by prompt type
+   - Standard deviations (when variance exists)
+   - Evaluation counts per metric
+
+**Tables show:**
+
+- Individual prompt type results
+- Overall averages across prompt types
+- Comparison across evaluation methods
+
+#### Error Handling
+
+**Common Errors:**
+
+- **File not found** - Verify all input file paths exist
+- **Invalid results format** - Ensure results file was generated by story_eval.py
+- **Missing story data** - Story IDs in results must exist in stories file
+
+#### Notes
+
+- Default output filename matches the results file stem
+- Assets directory is created automatically if it doesn't exist
+- Charts use PNG format at 300 DPI for publication quality
+- Random events are selected as consecutive sequences from stories
+- Standard deviation tables only appear when variance exists in the data
 
 ## Sources
 
