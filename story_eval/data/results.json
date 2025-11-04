@@ -1,0 +1,1664 @@
+[
+  {
+    "story_id": 5000,
+    "timestamp": "2025-11-03T14:47:20.630598Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_bf7c7059",
+    "metrics_evaluated": [
+      "fluency"
+    ],
+    "results": {
+      "fluency": {
+        "score": 6.0,
+        "justification": "The story has noticeable problems with grammatical errors, sentence structure, and readability. For example, 'The Roman Theatre in new york city was abuzz with whisper' should be 'The Roman Theatre in New York City was abuzz with whispers.' Additionally, some sentences are long and convoluted, making it difficult to follow the plot.",
+        "issues": [
+          "Inconsistent verb tenses (e.g., 'had been found dead' vs. 'was nowhere to be found')",
+          "Grammar errors (e.g., subject-verb agreement, punctuation)",
+          "Word choice issues (e.g., 'abuzz with whisper' instead of 'whispers')",
+          "Some sentences are overly long and convoluted",
+          "Lack of clear transitions between events"
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{\n  \"fluency\": {\n    \"score\": 6,\n    \"justification\": \"The story has noticeable problems with grammatical errors, sentence structure, and readability. For example, 'The Roman Theatre in new york city was abuzz with whisper' should be 'The Roman Theatre in New York City was abuzz with whispers.' Additionally, some sentences are long and convoluted, making it difficult to follow the plot.\",\n    \"issues\": [\n      \"Inconsistent verb tenses (e.g., 'had been found dead' vs. 'was nowhere to be found')\",\n      \"Grammar errors (e.g., subject-verb agreement, punctuation)\",\n      \"Word choice issues (e.g., 'abuzz with whisper' instead of 'whispers')\",\n      \"Some sentences are overly long and convoluted\",\n      \"Lack of clear transitions between events\"\n    ]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5000,
+    "timestamp": "2025-11-03T14:47:23.963183Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_g1_fewshot",
+    "metrics_evaluated": [
+      "fluency"
+    ],
+    "results": {
+      "fluency": {
+        "score": 5.0,
+        "justification": "The story has some grammatical errors and issues with sentence structure. While it's well-written for a detective fiction story, there are areas where it could be improved. The narrative flows fairly well, but some sentences feel a bit choppy or unnatural.",
+        "issues": [
+          "Multiple instances of incorrect verb forms (e.g., 'was abuzz' instead of 'buzzed', 'did you heard' instead of 'heard').",
+          "Incorrect use of commas and periods in sentence structure (e.g., 'The Roman Theatre in new york city was abuzz...'; 'He seemed engrossed. Occasionally glanced at his watch but that's hardly unusual').",
+          "Some sentences feel a bit wordy or convoluted (e.g., 'Poirot, did you heard? whispered Inspector Japp, who had arrived with the first responders');",
+          "Lack of consistency in using titles and honorifics for characters (e.g., 'Madame' vs. 'Ms.' or 'Mr.')",
+          "Minor errors in punctuation and spelling (e.g., 'tods performance', 'Mon cher Japp observe the symetry')"
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{\n  \"fluency\": {\n    \"score\": 5,\n    \"justification\": \"The story has some grammatical errors and issues with sentence structure. While it's well-written for a detective fiction story, there are areas where it could be improved. The narrative flows fairly well, but some sentences feel a bit choppy or unnatural.\",\n    \"issues\": [\n      \"Multiple instances of incorrect verb forms (e.g., 'was abuzz' instead of 'buzzed', 'did you heard' instead of 'heard').\",\n      \"Incorrect use of commas and periods in sentence structure (e.g., 'The Roman Theatre in new york city was abuzz...'; 'He seemed engrossed. Occasionally glanced at his watch but that's hardly unusual').\",\n      \"Some sentences feel a bit wordy or convoluted (e.g., 'Poirot, did you heard? whispered Inspector Japp, who had arrived with the first responders');\",\n      \"Lack of consistency in using titles and honorifics for characters (e.g., 'Madame' vs. 'Ms.' or 'Mr.')\",\n      \"Minor errors in punctuation and spelling (e.g., 'tods performance', 'Mon cher Japp observe the symetry')\"\n    ]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5000,
+    "timestamp": "2025-11-03T14:47:26.727931Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_g1_cot",
+    "metrics_evaluated": [
+      "fluency"
+    ],
+    "results": {
+      "fluency": {
+        "score": 6.0,
+        "justification": "The story has some grammatical errors and awkward sentence structures, but it's engaging and easy to follow. The use of dialectical phrases like 'Mais oui' and 'Merci, Madame' adds a touch of authenticity.",
+        "issues": [
+          "Inconsistent verb tense (e.g., 'was abuzz' vs. 'is charged')",
+          "Subject-verb agreement errors (e.g., 'The air was charged with more then the anticipation...')",
+          "Run-on sentences and fragments (e.g., 'Poirot nodded, his eyes scanning the immediate vicinity.')",
+          "Typos and formatting issues (e.g., missing article in 'the Roman Theatre')",
+          "Overuse of clichés (e.g., 'the truth as always lies in the details')",
+          "Somewhat clunky transitions between events and scenes"
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{ \n  \"fluency\": { \n    \"score\": 6, \n    \"justification\": \"The story has some grammatical errors and awkward sentence structures, but it's engaging and easy to follow. The use of dialectical phrases like 'Mais oui' and 'Merci, Madame' adds a touch of authenticity.\", \n    \"issues\": [\n      \"Inconsistent verb tense (e.g., 'was abuzz' vs. 'is charged')\", \n      \"Subject-verb agreement errors (e.g., 'The air was charged with more then the anticipation...')\", \n      \"Run-on sentences and fragments (e.g., 'Poirot nodded, his eyes scanning the immediate vicinity.')\", \n      \"Typos and formatting issues (e.g., missing article in 'the Roman Theatre')\", \n      \"Overuse of clichés (e.g., 'the truth as always lies in the details')\", \n      \"Somewhat clunky transitions between events and scenes\"\n    ] \n  } \n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5000,
+    "timestamp": "2025-11-03T14:47:29.798529Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_be5d4579",
+    "metrics_evaluated": [
+      "coherence",
+      "logicality"
+    ],
+    "results": {
+      "coherence": {
+        "score": 8.0,
+        "justification": "The story has a clear and consistent narrative flow, with each event building upon the previous one. However, there are some minor inconsistencies, such as the fact that the hat disappears before the man (Event 3), which seems to contradict the initial statement that it was missing from his seat. Additionally, the identity of the accomplice is not explicitly mentioned until Event 12.",
+        "issues": [
+          "minor inconsistency in timing of hat disappearance",
+          "lack of clear motivation for accomplice's involvement"
+        ]
+      },
+      "logicality": {
+        "score": 9.0,
+        "justification": "The story exhibits strong causal reasoning and temporal dependencies, with a clear sequence of events leading to the resolution of the mystery. The use of red herrings (e.g., the note with 'Marigold') is consistent with Poirot's experience and adds to the sense of complexity. However, some readers may find the revelation that Langley was the mastermind behind the crime a bit too convenient.",
+        "issues": [
+          "potentially contrived twist regarding Langley's involvement"
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{\n  \"coherence\": {\n    \"score\": 8,\n    \"justification\": \"The story has a clear and consistent narrative flow, with each event building upon the previous one. However, there are some minor inconsistencies, such as the fact that the hat disappears before the man (Event 3), which seems to contradict the initial statement that it was missing from his seat. Additionally, the identity of the accomplice is not explicitly mentioned until Event 12.\",\n    \"issues\": [\"minor inconsistency in timing of hat disappearance\", \"lack of clear motivation for accomplice's involvement\"]\n  },\n  \"logicality\": {\n    \"score\": 9,\n    \"justification\": \"The story exhibits strong causal reasoning and temporal dependencies, with a clear sequence of events leading to the resolution of the mystery. The use of red herrings (e.g., the note with 'Marigold') is consistent with Poirot's experience and adds to the sense of complexity. However, some readers may find the revelation that Langley was the mastermind behind the crime a bit too convenient.\",\n    \"issues\": [\"potentially contrived twist regarding Langley's involvement\"]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5000,
+    "timestamp": "2025-11-03T14:47:32.259961Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_g2_fewshot",
+    "metrics_evaluated": [
+      "coherence",
+      "logicality"
+    ],
+    "results": {
+      "coherence": {
+        "score": 8.0,
+        "justification": "The story has a clear narrative flow and logical progression from observation to deduction. Most events are connected coherently, but there are some minor inconsistencies.",
+        "issues": [
+          "Minor inconsistency: Arlington's hat disappears before the man (Event 3)",
+          "Some characters seem out of place or not fully utilized"
+        ]
+      },
+      "logicality": {
+        "score": 7.0,
+        "justification": "The story exhibits sound causal reasoning, but there are some areas where the events could be more logically connected. The use of misdirection and red herrings is well-executed.",
+        "issues": [
+          "Some events feel disconnected or lack clear cause-and-effect",
+          "Poirot's deductions sometimes seem too convenient or abrupt"
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{ \n  \"coherence\": {\n    \"score\": 8,\n    \"justification\": \"The story has a clear narrative flow and logical progression from observation to deduction. Most events are connected coherently, but there are some minor inconsistencies.\",\n    \"issues\": [\"Minor inconsistency: Arlington's hat disappears before the man (Event 3)\", \"Some characters seem out of place or not fully utilized\"]\n  },\n  \"logicality\": {\n    \"score\": 7,\n    \"justification\": \"The story exhibits sound causal reasoning, but there are some areas where the events could be more logically connected. The use of misdirection and red herrings is well-executed.\",\n    \"issues\": [\"Some events feel disconnected or lack clear cause-and-effect\", \"Poirot's deductions sometimes seem too convenient or abrupt\"]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5000,
+    "timestamp": "2025-11-03T14:47:35.140127Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_g2_cot",
+    "metrics_evaluated": [
+      "coherence",
+      "logicality"
+    ],
+    "results": {
+      "coherence": {
+        "score": 8.0,
+        "justification": "The story follows a logical sequence of events and maintains consistency throughout. The investigation unfolds in a coherent manner, with each event building upon the previous one to reveal clues and suspects.",
+        "issues": [
+          "Event 12 implies that Langley had an accomplice, but this is not explicitly stated anywhere else in the story."
+        ]
+      },
+      "logicality": {
+        "score": 7.5,
+        "justification": "The causal relationships between events are generally clear and believable. The investigation follows a logical progression of questioning witnesses, examining clues, and piecing together evidence to reveal the truth. However, there are some minor issues with temporal dependencies.",
+        "issues": [
+          "Event 7 suggests that the empty seat next to Arlington was part of a deliberate plan, but this is not explicitly stated until Event 13 when Poirot reveals Langley's scheme."
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{  \n  \"coherence\": { \n    \"score\": 8, \n    \"justification\": \"The story follows a logical sequence of events and maintains consistency throughout. The investigation unfolds in a coherent manner, with each event building upon the previous one to reveal clues and suspects.\", \n    \"issues\": [ \n      \"Event 12 implies that Langley had an accomplice, but this is not explicitly stated anywhere else in the story.\" \n    ] \n  }, \n  \"logicality\": { \n    \"score\": 7.5, \n    \"justification\": \"The causal relationships between events are generally clear and believable. The investigation follows a logical progression of questioning witnesses, examining clues, and piecing together evidence to reveal the truth. However, there are some minor issues with temporal dependencies.\", \n    \"issues\": [ \n      \"Event 7 suggests that the empty seat next to Arlington was part of a deliberate plan, but this is not explicitly stated until Event 13 when Poirot reveals Langley's scheme.\" \n    ] \n  } \n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5000,
+    "timestamp": "2025-11-03T14:47:38.315003Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_f432abd7",
+    "metrics_evaluated": [
+      "relevance",
+      "empathy"
+    ],
+    "results": {
+      "relevance": {
+        "score": 8.0,
+        "justification": "The story adheres well to detective genre conventions, with Poirot investigating a murder, gathering clues, and revealing the truth. The mystery structure is maintained throughout the story, with each event contributing to the overall puzzle. However, some elements, such as the lack of a clear motive for Langley's actions, detract from the overall coherence.",
+        "issues": [
+          "The story relies on convenient coincidences and plot twists (e.g., the monogrammed handkerchief being a crucial piece of evidence)."
+        ]
+      },
+      "empathy": {
+        "score": 7.0,
+        "justification": "While Poirot's character is well-developed, with his characteristic charm and analytical mind on display, some other characters' emotions and motivations are not as clearly conveyed. For example, Langley's reaction to being accused of murder seems too sudden and unconvincing. Additionally, the story could benefit from more emotional depth in certain scenes.",
+        "issues": [
+          "Some character reactions seem overly scripted (e.g., David Greene's pale expression)."
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{\n  \"relevance\": {\n    \"score\": 8,\n    \"justification\": \"The story adheres well to detective genre conventions, with Poirot investigating a murder, gathering clues, and revealing the truth. The mystery structure is maintained throughout the story, with each event contributing to the overall puzzle. However, some elements, such as the lack of a clear motive for Langley's actions, detract from the overall coherence.\",\n    \"issues\": [\n      \"The story relies on convenient coincidences and plot twists (e.g., the monogrammed handkerchief being a crucial piece of evidence).\"\n    ]\n  },\n  \"empathy\": {\n    \"score\": 7,\n    \"justification\": \"While Poirot's character is well-developed, with his characteristic charm and analytical mind on display, some other characters' emotions and motivations are not as clearly conveyed. For example, Langley's reaction to being accused of murder seems too sudden and unconvincing. Additionally, the story could benefit from more emotional depth in certain scenes.\",\n    \"issues\": [\n      \"Some character reactions seem overly scripted (e.g., David Greene's pale expression).\"\n    ]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5000,
+    "timestamp": "2025-11-03T14:47:40.921278Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_g3_fewshot",
+    "metrics_evaluated": [
+      "relevance",
+      "empathy"
+    ],
+    "results": {
+      "relevance": {
+        "score": 9.0,
+        "justification": "Strong detective genre elements: crime (murder), investigator protagonist, mystery setup, investigation process, and resolution. The story adheres to the classic whodunit structure with clues, red herrings, and a surprising twist.",
+        "issues": [
+          "Some minor deviations from traditional Poirot stories, e.g., multiple witnesses in one scene"
+        ]
+      },
+      "empathy": {
+        "score": 8.0,
+        "justification": "Rich emotional content with clear character motivations. Poirot's curiosity and analytical mind drive the investigation, while Inspector Japp's role is more procedural. The suspects' emotions are effectively conveyed through their actions and reactions.",
+        "issues": [
+          "Some minor characters lack depth (e.g., Mrs. Bostwick), but they serve their purpose in advancing the plot"
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{ \n  \"relevance\": {\n    \"score\": 9,\n    \"justification\": \"Strong detective genre elements: crime (murder), investigator protagonist, mystery setup, investigation process, and resolution. The story adheres to the classic whodunit structure with clues, red herrings, and a surprising twist.\",\n    \"issues\": [\"Some minor deviations from traditional Poirot stories, e.g., multiple witnesses in one scene\"]\n  },\n  \"empathy\": {\n    \"score\": 8,\n    \"justification\": \"Rich emotional content with clear character motivations. Poirot's curiosity and analytical mind drive the investigation, while Inspector Japp's role is more procedural. The suspects' emotions are effectively conveyed through their actions and reactions.\",\n    \"issues\": [\"Some minor characters lack depth (e.g., Mrs. Bostwick), but they serve their purpose in advancing the plot\"]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5000,
+    "timestamp": "2025-11-03T14:47:43.426190Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_g3_cot",
+    "metrics_evaluated": [
+      "relevance",
+      "empathy"
+    ],
+    "results": {
+      "relevance": {
+        "score": 9.0,
+        "justification": "The story adheres closely to the detective genre, with a clear setup, investigation, and resolution. The mystery structure is sound, with clues and red herrings that keep the reader engaged.",
+        "issues": [
+          "The story could benefit from more tension or suspense, particularly in the final act."
+        ]
+      },
+      "empathy": {
+        "score": 8.0,
+        "justification": "Poirot's character shows a deep understanding of human psychology and emotions. However, some characters' emotional reactions seem somewhat one-dimensional or convenient.",
+        "issues": [
+          "Mrs. Bostwick's hesitation to notice Mr. Arlington's unusual behavior is not fully explained. The young actor David Greene's reluctance to identify the person who reached over his seat seems unconvincing."
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{ \n  \"relevance\": {\n    \"score\": 9,\n    \"justification\": \"The story adheres closely to the detective genre, with a clear setup, investigation, and resolution. The mystery structure is sound, with clues and red herrings that keep the reader engaged.\",\n    \"issues\": [\"The story could benefit from more tension or suspense, particularly in the final act.\"]\n  },\n  \"empathy\": {\n    \"score\": 8,\n    \"justification\": \"Poirot's character shows a deep understanding of human psychology and emotions. However, some characters' emotional reactions seem somewhat one-dimensional or convenient.\",\n    \"issues\": [\"Mrs. Bostwick's hesitation to notice Mr. Arlington's unusual behavior is not fully explained. The young actor David Greene's reluctance to identify the person who reached over his seat seems unconvincing.\"]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5000,
+    "timestamp": "2025-11-03T14:47:47.568812Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_2b1e3ae8",
+    "metrics_evaluated": [
+      "surprise",
+      "engagement",
+      "complexity"
+    ],
+    "results": {
+      "surprise": {
+        "score": 6.0,
+        "justification": "The story has some surprising twists, such as the discovery of the hat's disappearance and the revelation that it was taken purposefully to distract and deceive. However, the overall plot is somewhat predictable, with the killer being revealed fairly early on. The 'Marigold' code and the monogrammed handkerchief are clever clues, but their significance is hinted at throughout the story.",
+        "issues": [
+          "Predictable plot",
+          "Some twists feel a bit contrived"
+        ]
+      },
+      "engagement": {
+        "score": 7.0,
+        "justification": "The story maintains interest through Poirot's keen observations and deductions. The pacing is generally well-managed, with each event building on the previous one to reveal more clues. However, some scenes feel a bit formulaic (e.g., Poirot questioning witnesses), which may detract from reader engagement.",
+        "issues": [
+          "Formulaic questioning scenes",
+          "Pacing could be improved in certain sections"
+        ]
+      },
+      "complexity": {
+        "score": 6.0,
+        "justification": "The world-building is adequate, with a clear setting and atmosphere. The plot has some sophistication, particularly in its use of misdirection and red herrings (e.g., the 'Marigold' code). However, character development could be deeper, especially for secondary characters like Mrs. Bostwick and David Greene. Descriptive richness is moderate, with some vivid descriptions of settings and actions.",
+        "issues": [
+          "Shallow characterization",
+          "World-building could be more detailed"
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{\n  \"surprise\": {\n    \"score\": 6,\n    \"justification\": \"The story has some surprising twists, such as the discovery of the hat's disappearance and the revelation that it was taken purposefully to distract and deceive. However, the overall plot is somewhat predictable, with the killer being revealed fairly early on. The 'Marigold' code and the monogrammed handkerchief are clever clues, but their significance is hinted at throughout the story.\",\n    \"issues\": [\"Predictable plot\", \"Some twists feel a bit contrived\"]\n  },\n  \"engagement\": {\n    \"score\": 7,\n    \"justification\": \"The story maintains interest through Poirot's keen observations and deductions. The pacing is generally well-managed, with each event building on the previous one to reveal more clues. However, some scenes feel a bit formulaic (e.g., Poirot questioning witnesses), which may detract from reader engagement.\",\n    \"issues\": [\"Formulaic questioning scenes\", \"Pacing could be improved in certain sections\"]\n  },\n  \"complexity\": {\n    \"score\": 6,\n    \"justification\": \"The world-building is adequate, with a clear setting and atmosphere. The plot has some sophistication, particularly in its use of misdirection and red herrings (e.g., the 'Marigold' code). However, character development could be deeper, especially for secondary characters like Mrs. Bostwick and David Greene. Descriptive richness is moderate, with some vivid descriptions of settings and actions.\",\n    \"issues\": [\"Shallow characterization\", \"World-building could be more detailed\"]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5000,
+    "timestamp": "2025-11-03T14:47:50.986085Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_g4_fewshot",
+    "metrics_evaluated": [
+      "surprise",
+      "engagement",
+      "complexity"
+    ],
+    "results": {
+      "surprise": {
+        "score": 6.0,
+        "justification": "A solid twist with the hat's purpose, but it takes some time to develop. Misdirection is cleverly employed through the Marigold note and Langley's alibi, but ultimately feels somewhat predictable.",
+        "issues": [
+          "Resolution relies on careful observation of details",
+          "Langley's guilt felt somewhat telegraphed"
+        ]
+      },
+      "engagement": {
+        "score": 8.0,
+        "justification": "Strong narrative hooks with the missing hat and initial investigation. Pacing is well-balanced, allowing for a gradual build-up of tension and suspense.",
+        "issues": [
+          "Some events feel slightly disconnected or rushed",
+          "More character development would have added depth"
+        ]
+      },
+      "complexity": {
+        "score": 6.0,
+        "justification": "Multi-layered plot with red herrings (Marigold note), misdirection, and clever deductions. However, some elements, such as Langley's alibi, feel somewhat contrived or convenient.",
+        "issues": [
+          "Some details, like the handkerchief's significance, felt a bit forced",
+          "The use of a rival lawyer as the culprit could be seen as a common trope"
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{ \n  \"surprise\": {\n    \"score\": 6,\n    \"justification\": \"A solid twist with the hat's purpose, but it takes some time to develop. Misdirection is cleverly employed through the Marigold note and Langley's alibi, but ultimately feels somewhat predictable.\",\n    \"issues\": [\"Resolution relies on careful observation of details\", \"Langley's guilt felt somewhat telegraphed\"]\n  },\n  \"engagement\": {\n    \"score\": 8,\n    \"justification\": \"Strong narrative hooks with the missing hat and initial investigation. Pacing is well-balanced, allowing for a gradual build-up of tension and suspense.\",\n    \"issues\": [\"Some events feel slightly disconnected or rushed\", \"More character development would have added depth\"]\n  },\n  \"complexity\": {\n    \"score\": 6,\n    \"justification\": \"Multi-layered plot with red herrings (Marigold note), misdirection, and clever deductions. However, some elements, such as Langley's alibi, feel somewhat contrived or convenient.\",\n    \"issues\": [\"Some details, like the handkerchief's significance, felt a bit forced\", \"The use of a rival lawyer as the culprit could be seen as a common trope\"]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5000,
+    "timestamp": "2025-11-03T14:47:54.655668Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_g4_cot",
+    "metrics_evaluated": [
+      "surprise",
+      "engagement",
+      "complexity"
+    ],
+    "results": {
+      "surprise": {
+        "score": 6.0,
+        "justification": "The story has some unexpected twists, such as the missing hat and the use of 'Marigold' as a code. However, some elements, like Langley's guilt being revealed so late in the story, feel somewhat predictable. The investigation is engaging, but the reveal relies on Poirot's detective work rather than a surprising plot twist.",
+        "issues": [
+          "Predictable villain reveal",
+          "Some investigative steps feel formulaic"
+        ]
+      },
+      "engagement": {
+        "score": 8.0,
+        "justification": "The story maintains interest throughout with Poirot's keen observations and Inspector Japp's reactions. The narrative has a good balance of action, dialogue, and investigation. However, some sections feel slightly repetitive, such as Poirot examining the items found on Arlington.",
+        "issues": [
+          "Some repetition in investigative steps"
+        ]
+      },
+      "complexity": {
+        "score": 7.0,
+        "justification": "The world-building is decent, with a clear setting and atmosphere. The plot structure is fairly standard for a whodunit, but Poirot's character development and observations add some depth to the story. However, the themes of deception and misdirection are not explored in great detail.",
+        "issues": [
+          "Limited thematic exploration",
+          "Some formulaic investigative steps"
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{ \n  \"surprise\": {\n    \"score\": 6,\n    \"justification\": \"The story has some unexpected twists, such as the missing hat and the use of 'Marigold' as a code. However, some elements, like Langley's guilt being revealed so late in the story, feel somewhat predictable. The investigation is engaging, but the reveal relies on Poirot's detective work rather than a surprising plot twist.\",\n    \"issues\": [\"Predictable villain reveal\", \"Some investigative steps feel formulaic\"]\n  },\n  \"engagement\": {\n    \"score\": 8,\n    \"justification\": \"The story maintains interest throughout with Poirot's keen observations and Inspector Japp's reactions. The narrative has a good balance of action, dialogue, and investigation. However, some sections feel slightly repetitive, such as Poirot examining the items found on Arlington.\",\n    \"issues\": [\"Some repetition in investigative steps\"]\n  },\n  \"complexity\": {\n    \"score\": 7,\n    \"justification\": \"The world-building is decent, with a clear setting and atmosphere. The plot structure is fairly standard for a whodunit, but Poirot's character development and observations add some depth to the story. However, the themes of deception and misdirection are not explored in great detail.\",\n    \"issues\": [\"Limited thematic exploration\", \"Some formulaic investigative steps\"]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5001,
+    "timestamp": "2025-11-03T14:47:57.175147Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_bf7c7059",
+    "metrics_evaluated": [
+      "fluency"
+    ],
+    "results": {
+      "fluency": {
+        "score": 8.0,
+        "justification": "The text is generally well-written and easy to follow. However, there are some noticeable issues with sentence structure and word choice that detract from the overall fluency.",
+        "issues": [
+          "Overuse of phrases such as 'Mais oui' and 'Mon cher Japp', which become repetitive and feel like stylistic tics rather than natural speech patterns.",
+          "Some sentences are overly complex or convoluted, making them difficult to understand without re-reading. For example: 'Poirot's eyes narrowed slightly. \"That is most curious. Did you see this person's face?\"'",
+          "The text could benefit from more varied sentence lengths and structures to create a sense of rhythm and flow."
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{\n  \"fluency\": {\n    \"score\": 8,\n    \"justification\": \"The text is generally well-written and easy to follow. However, there are some noticeable issues with sentence structure and word choice that detract from the overall fluency.\",\n    \"issues\": [\n      \"Overuse of phrases such as 'Mais oui' and 'Mon cher Japp', which become repetitive and feel like stylistic tics rather than natural speech patterns.\",\n      \"Some sentences are overly complex or convoluted, making them difficult to understand without re-reading. For example: 'Poirot's eyes narrowed slightly. \\\"That is most curious. Did you see this person's face?\\\"'\",\n      \"The text could benefit from more varied sentence lengths and structures to create a sense of rhythm and flow.\"\n    ]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5001,
+    "timestamp": "2025-11-03T14:48:00.092513Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_g1_fewshot",
+    "metrics_evaluated": [
+      "fluency"
+    ],
+    "results": {
+      "fluency": {
+        "score": 7.0,
+        "justification": "The story exhibits good grammatical structure and varied sentence patterns throughout. However, there are several areas where the writing could improve for maximum fluency.",
+        "issues": [
+          "Overuse of passive voice (e.g., 'the room was tense with anticipation', 'the mystery was no mere coincidence')",
+          "Somewhat abrupt transitions between events (e.g., from Event 5 to Event 6)",
+          "Some sentence structures feel a bit forced or unnatural (e.g., 'Poirot's eyes narrowed slightly' in Event 6)",
+          "Occasional use of clichés ('the truth, as always, lies in the contradictions')",
+          "Minor errors in verb tense consistency (e.g., 'he took several items with him' vs. 'you were seated in the row directly behind Mr. Arlington')",
+          "Some sentences are wordy or could be condensed for better clarity"
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{\n  \"fluency\": {\n    \"score\": 7,\n    \"justification\": \"The story exhibits good grammatical structure and varied sentence patterns throughout. However, there are several areas where the writing could improve for maximum fluency.\",\n    \"issues\": [\n      \"Overuse of passive voice (e.g., 'the room was tense with anticipation', 'the mystery was no mere coincidence')\",\n      \"Somewhat abrupt transitions between events (e.g., from Event 5 to Event 6)\",\n      \"Some sentence structures feel a bit forced or unnatural (e.g., 'Poirot's eyes narrowed slightly' in Event 6)\",\n      \"Occasional use of clichés ('the truth, as always, lies in the contradictions')\",\n      \"Minor errors in verb tense consistency (e.g., 'he took several items with him' vs. 'you were seated in the row directly behind Mr. Arlington')\",\n      \"Some sentences are wordy or could be condensed for better clarity\"\n    ]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5001,
+    "timestamp": "2025-11-03T14:48:02.633784Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_g1_cot",
+    "metrics_evaluated": [
+      "fluency"
+    ],
+    "results": {
+      "fluency": {
+        "score": 8.0,
+        "justification": "The story is well-structured and flows smoothly, with each event building on the previous one to reveal the mystery. However, there are some areas where the language could be more concise and varied.",
+        "issues": [
+          "Minor grammatical errors (e.g., 'he's never been here' instead of 'never has been here')",
+          "Some sentence structures become repetitive (e.g., Poirot asks a question, gets an answer, and then stores it away)",
+          "The narrative voice sometimes shifts from third person to first person without warning"
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{ \n  \"fluency\": {\n    \"score\": 8,\n    \"justification\": \"The story is well-structured and flows smoothly, with each event building on the previous one to reveal the mystery. However, there are some areas where the language could be more concise and varied.\",\n    \"issues\": [\"Minor grammatical errors (e.g., 'he's never been here' instead of 'never has been here')\", \n               \"Some sentence structures become repetitive (e.g., Poirot asks a question, gets an answer, and then stores it away)\", \n               \"The narrative voice sometimes shifts from third person to first person without warning\"]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5001,
+    "timestamp": "2025-11-03T14:48:06.904609Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_be5d4579",
+    "metrics_evaluated": [
+      "coherence",
+      "logicality"
+    ],
+    "results": {
+      "coherence": {
+        "score": 2.0,
+        "justification": "The story has several inconsistencies and illogical events. For example, Event 5 mentions that the smaller venue had a top hat that wasn't Arlington's, but later it is revealed that the missing hat was never actually lost (Event 11). Similarly, in Event 9, David Greene initially says he saw someone reaching over to Arlington's seat, but then corrects himself to say he didn't see anyone. These contradictions make the story hard to follow and diminish its coherence.",
+        "issues": [
+          "The missing hat is never actually lost (Event 11)",
+          "David Greene's testimony in Event 9 contradicts his initial statement",
+          "Robert Langley's alibi is conveniently debunked by Poirot, but it raises questions about the detective's omniscience"
+        ]
+      },
+      "logicality": {
+        "score": 1.0,
+        "justification": "The story has many logical problems and contradictions. For example, Arlington is poisoned and appears to be dead, but then he reveals himself to be alive (Event 14). The method of poisoning is also unclear, as Poirot suggests it was delivered through contact during a brief moment when Langley 'helped' retrieve the hat that was never missing. Additionally, the story relies on convenient coincidences and oversights by suspects, which undermines its causal reasoning.",
+        "issues": [
+          "Arlington's death is not properly explained",
+          "The method of poisoning is unclear and implausible",
+          "The story relies too heavily on coincidences and convenient plot devices"
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{\n  \"coherence\": {\n    \"score\": 2,\n    \"justification\": \"The story has several inconsistencies and illogical events. For example, Event 5 mentions that the smaller venue had a top hat that wasn't Arlington's, but later it is revealed that the missing hat was never actually lost (Event 11). Similarly, in Event 9, David Greene initially says he saw someone reaching over to Arlington's seat, but then corrects himself to say he didn't see anyone. These contradictions make the story hard to follow and diminish its coherence.\",\n    \"issues\": [\n      \"The missing hat is never actually lost (Event 11)\",\n      \"David Greene's testimony in Event 9 contradicts his initial statement\",\n      \"Robert Langley's alibi is conveniently debunked by Poirot, but it raises questions about the detective's omniscience\"\n    ]\n  },\n  \"logicality\": {\n    \"score\": 1,\n    \"justification\": \"The story has many logical problems and contradictions. For example, Arlington is poisoned and appears to be dead, but then he reveals himself to be alive (Event 14). The method of poisoning is also unclear, as Poirot suggests it was delivered through contact during a brief moment when Langley 'helped' retrieve the hat that was never missing. Additionally, the story relies on convenient coincidences and oversights by suspects, which undermines its causal reasoning.\",\n    \"issues\": [\n      \"Arlington's death is not properly explained\",\n      \"The method of poisoning is unclear and implausible\",\n      \"The story relies too heavily on coincidences and convenient plot devices\"\n    ]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5001,
+    "timestamp": "2025-11-03T14:48:09.251712Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_g2_fewshot",
+    "metrics_evaluated": [
+      "coherence",
+      "logicality"
+    ],
+    "results": {
+      "coherence": {
+        "score": 6.0,
+        "justification": "Several minor inconsistencies and narrative jumps detract from overall coherence. Pacing can be confusing at times.",
+        "issues": [
+          "Temporal jumps between events are not clearly established",
+          "Poirot's deductions often seem based on convenient coincidences rather than concrete evidence"
+        ]
+      },
+      "logicality": {
+        "score": 5.0,
+        "justification": "Causal reasoning is sometimes unclear or based on unexplained assumptions. The plot relies heavily on red herrings and misdirection.",
+        "issues": [
+          "Lack of clear motive for the crime",
+          "Several characters' alibis are suspiciously convenient or vague"
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{\n  \"coherence\": {\n    \"score\": 6,\n    \"justification\": \"Several minor inconsistencies and narrative jumps detract from overall coherence. Pacing can be confusing at times.\",\n    \"issues\": [\"Temporal jumps between events are not clearly established\", \"Poirot's deductions often seem based on convenient coincidences rather than concrete evidence\"]\n  },\n  \"logicality\": {\n    \"score\": 5,\n    \"justification\": \"Causal reasoning is sometimes unclear or based on unexplained assumptions. The plot relies heavily on red herrings and misdirection.\",\n    \"issues\": [\"Lack of clear motive for the crime\", \"Several characters' alibis are suspiciously convenient or vague\"]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5001,
+    "timestamp": "2025-11-03T14:48:12.498976Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_g2_cot",
+    "metrics_evaluated": [
+      "coherence",
+      "logicality"
+    ],
+    "results": {
+      "coherence": {
+        "score": 6.0,
+        "justification": "The story's events follow a logical sequence, but inconsistencies arise when analyzing character actions and reactions.",
+        "issues": [
+          "Arlington is found dead with no recall of him acting ill or leaving his seat, yet Poirot notes 'something was amiss' (Event 1)",
+          "The investigation reveals Arlington never left his seat during the first act (Event 3), contradicting Mrs. Bostwick's claim he 'left three times during the performance' (Event 2)"
+        ]
+      },
+      "logicality": {
+        "score": 4.0,
+        "justification": "The story exhibits flawed causal relationships and temporal dependencies.",
+        "issues": [
+          "Poirot concludes the hat was never missing, contradicting earlier statements about its disappearance (Events 1-11)",
+          "Langley's alibi is disproven, but his 'best of friends' relationship with Arlington is unexplained",
+          "The resolution relies on Poirot's deductions, which seem to rely more on plot convenience than logical reasoning"
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{ \n  \"coherence\": { \n    \"score\": 6, \n    \"justification\": \"The story's events follow a logical sequence, but inconsistencies arise when analyzing character actions and reactions.\", \n    \"issues\": [\"Arlington is found dead with no recall of him acting ill or leaving his seat, yet Poirot notes 'something was amiss' (Event 1)\", \"The investigation reveals Arlington never left his seat during the first act (Event 3), contradicting Mrs. Bostwick's claim he 'left three times during the performance' (Event 2)\"] \n  }, \n  \"logicality\": { \n    \"score\": 4, \n    \"justification\": \"The story exhibits flawed causal relationships and temporal dependencies.\", \n    \"issues\": [\"Poirot concludes the hat was never missing, contradicting earlier statements about its disappearance (Events 1-11)\", \"Langley's alibi is disproven, but his 'best of friends' relationship with Arlington is unexplained\", \"The resolution relies on Poirot's deductions, which seem to rely more on plot convenience than logical reasoning\"] \n  } \n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5001,
+    "timestamp": "2025-11-03T14:48:16.392477Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_f432abd7",
+    "metrics_evaluated": [
+      "relevance",
+      "empathy"
+    ],
+    "results": {
+      "relevance": {
+        "score": 6.0,
+        "justification": "The story follows traditional detective genre conventions, with Hercule Poirot investigating a complex murder mystery. However, some events feel forced or contrived to fit the plot. The use of misdirection and red herrings is well-executed, but the twists are somewhat predictable.",
+        "issues": [
+          "Some plot points, such as the missing hat, feel overly convenient or contrived",
+          "The story relies heavily on misdirection and red herrings, which may make it feel overly complicated or manipulative",
+          "The character of Robert Langley feels more like a caricature than a fully fleshed-out person"
+        ]
+      },
+      "empathy": {
+        "score": 5.0,
+        "justification": "While Hercule Poirot is a well-established and likable character, the emotions and motivations of other characters are not always clear or believable. The pacing can be rushed at times, making it difficult to fully invest in their emotional journeys.",
+        "issues": [
+          "The emotions and reactions of secondary characters, such as Mrs. Bostwick and David Greene, feel somewhat flat or unconvincing",
+          "Poirot's interactions with other characters can feel more like a device to reveal information than genuine moments of connection or empathy",
+          "Some plot twists rely on convenient coincidences or contrivances rather than clear character motivations"
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{\n  \"relevance\": {\n    \"score\": 6,\n    \"justification\": \"The story follows traditional detective genre conventions, with Hercule Poirot investigating a complex murder mystery. However, some events feel forced or contrived to fit the plot. The use of misdirection and red herrings is well-executed, but the twists are somewhat predictable.\",\n    \"issues\": [\n      \"Some plot points, such as the missing hat, feel overly convenient or contrived\",\n      \"The story relies heavily on misdirection and red herrings, which may make it feel overly complicated or manipulative\",\n      \"The character of Robert Langley feels more like a caricature than a fully fleshed-out person\"\n    ]\n  },\n  \"empathy\": {\n    \"score\": 5,\n    \"justification\": \"While Hercule Poirot is a well-established and likable character, the emotions and motivations of other characters are not always clear or believable. The pacing can be rushed at times, making it difficult to fully invest in their emotional journeys.\",\n    \"issues\": [\n      \"The emotions and reactions of secondary characters, such as Mrs. Bostwick and David Greene, feel somewhat flat or unconvincing\",\n      \"Poirot's interactions with other characters can feel more like a device to reveal information than genuine moments of connection or empathy\",\n      \"Some plot twists rely on convenient coincidences or contrivances rather than clear character motivations\"\n    ]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5001,
+    "timestamp": "2025-11-03T14:48:18.959596Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_g3_fewshot",
+    "metrics_evaluated": [
+      "relevance",
+      "empathy"
+    ],
+    "results": {
+      "relevance": {
+        "score": 9.0,
+        "justification": "Strong detective genre elements: crime (poisoning), investigator protagonist (Hercule Poirot), mystery setup, investigation with clues and red herrings. The story follows a traditional detective narrative.",
+        "issues": [
+          "Minor deviations from typical detective story structure; the reveal is somewhat rushed"
+        ]
+      },
+      "empathy": {
+        "score": 8.0,
+        "justification": "Good emotional content, though it's mostly internal to Poirot and focused on the mystery. The victims' (Arlington) emotions are hinted at, but not deeply explored. The characters' interactions and reactions effectively convey their personalities.",
+        "issues": [
+          "Limited depth in emotional development; some character motivations unclear"
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{  \n  \"relevance\": {  \n    \"score\": 9,\n    \"justification\": \"Strong detective genre elements: crime (poisoning), investigator protagonist (Hercule Poirot), mystery setup, investigation with clues and red herrings. The story follows a traditional detective narrative.\",\n    \"issues\": [\"Minor deviations from typical detective story structure; the reveal is somewhat rushed\"]\n  },\n  \"empathy\": {  \n    \"score\": 8,\n    \"justification\": \"Good emotional content, though it's mostly internal to Poirot and focused on the mystery. The victims' (Arlington) emotions are hinted at, but not deeply explored. The characters' interactions and reactions effectively convey their personalities.\",\n    \"issues\": [\"Limited depth in emotional development; some character motivations unclear\"]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5001,
+    "timestamp": "2025-11-03T14:48:21.756900Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_g3_cot",
+    "metrics_evaluated": [
+      "relevance",
+      "empathy"
+    ],
+    "results": {
+      "relevance": {
+        "score": 8.0,
+        "justification": "The story adheres well to the detective genre elements (mystery, crime, investigator, clues). The mystery structure is consistent with setup, investigation, and resolution. However, there are some minor inconsistencies in the plot, such as the hat being 'missing' when it was actually present throughout.",
+        "issues": [
+          "Inconsistency regarding the hat's disappearance",
+          "Somewhat predictable twist"
+        ]
+      },
+      "empathy": {
+        "score": 6.0,
+        "justification": "The story provides some emotional context for the characters, particularly Hercule Poirot's keen interest and Inspector Japp's curiosity. However, the emotions of other characters, such as Mrs. Eleanor Bostwick and David Greene, are not as well-developed or believable.",
+        "issues": [
+          "Limited character development",
+          "Some emotional reactions seem contrived"
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{ \n  \"relevance\": {\n    \"score\": 8,\n    \"justification\": \"The story adheres well to the detective genre elements (mystery, crime, investigator, clues). The mystery structure is consistent with setup, investigation, and resolution. However, there are some minor inconsistencies in the plot, such as the hat being 'missing' when it was actually present throughout.\",\n    \"issues\": [\"Inconsistency regarding the hat's disappearance\", \"Somewhat predictable twist\"]\n  },\n  \"empathy\": {\n    \"score\": 6,\n    \"justification\": \"The story provides some emotional context for the characters, particularly Hercule Poirot's keen interest and Inspector Japp's curiosity. However, the emotions of other characters, such as Mrs. Eleanor Bostwick and David Greene, are not as well-developed or believable.\",\n    \"issues\": [\"Limited character development\", \"Some emotional reactions seem contrived\"]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5001,
+    "timestamp": "2025-11-03T14:48:25.997104Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_2b1e3ae8",
+    "metrics_evaluated": [
+      "surprise",
+      "engagement",
+      "complexity"
+    ],
+    "results": {
+      "surprise": {
+        "score": 6.0,
+        "justification": "The story has some surprising twists, particularly towards the end when it's revealed that Mr. Arlington is still alive and Robert Langley orchestrated the charade. However, the pacing of these revelations feels somewhat rushed and predictable in retrospect. The use of misdirection and red herrings, such as the cryptic note 'Marigold' and the missing hat, adds some surprise value but ultimately doesn't feel particularly earned.",
+        "issues": [
+          "Predictable pacing",
+          "Misused misdirection"
+        ]
+      },
+      "engagement": {
+        "score": 7.0,
+        "justification": "The story maintains interest through its use of multiple plot threads and the introduction of new clues at each turn. Poirot's character is well-developed, and his interactions with Inspector Japp provide some humorous moments. However, the narrative can feel somewhat formulaic at times, relying on familiar tropes and conventions.",
+        "issues": [
+          "Formulaic structure",
+          "Underdeveloped minor characters"
+        ]
+      },
+      "complexity": {
+        "score": 5.0,
+        "justification": "The world-building in this story is relatively basic, with no great attention paid to the Roman Theatre's history or the characters' backstories. The plot itself is moderately sophisticated, but it relies on convenient coincidences and contrivances (such as the timing of the watch's broken mechanism). While Poirot's character development is a highlight, other characters feel somewhat one-dimensional.",
+        "issues": [
+          "Lack of world-building",
+          "Convenient plot devices"
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{\n  \"surprise\": {\n    \"score\": 6,\n    \"justification\": \"The story has some surprising twists, particularly towards the end when it's revealed that Mr. Arlington is still alive and Robert Langley orchestrated the charade. However, the pacing of these revelations feels somewhat rushed and predictable in retrospect. The use of misdirection and red herrings, such as the cryptic note 'Marigold' and the missing hat, adds some surprise value but ultimately doesn't feel particularly earned.\",\n    \"issues\": [\"Predictable pacing\", \"Misused misdirection\"]\n  },\n  \"engagement\": {\n    \"score\": 7,\n    \"justification\": \"The story maintains interest through its use of multiple plot threads and the introduction of new clues at each turn. Poirot's character is well-developed, and his interactions with Inspector Japp provide some humorous moments. However, the narrative can feel somewhat formulaic at times, relying on familiar tropes and conventions.\",\n    \"issues\": [\"Formulaic structure\", \"Underdeveloped minor characters\"]\n  },\n  \"complexity\": {\n    \"score\": 5,\n    \"justification\": \"The world-building in this story is relatively basic, with no great attention paid to the Roman Theatre's history or the characters' backstories. The plot itself is moderately sophisticated, but it relies on convenient coincidences and contrivances (such as the timing of the watch's broken mechanism). While Poirot's character development is a highlight, other characters feel somewhat one-dimensional.\",\n    \"issues\": [\"Lack of world-building\", \"Convenient plot devices\"]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5001,
+    "timestamp": "2025-11-03T14:48:29.869539Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_g4_fewshot",
+    "metrics_evaluated": [
+      "surprise",
+      "engagement",
+      "complexity"
+    ],
+    "results": {
+      "surprise": {
+        "score": 6.0,
+        "justification": "The twist is somewhat surprising due to its complexity and multi-layered nature. However, several clues along the way (e.g., Arlington's frequent glancing at his non-existent watch) hint at Langley's plan and complicity. The final reveal relies on subtle misdirection.",
+        "issues": [
+          "Some threads are overly complex or too obvious",
+          "The 'surprise' comes from cleverness rather than unexpectedness"
+        ]
+      },
+      "engagement": {
+        "score": 8.0,
+        "justification": "The story maintains a steady pace, engaging the reader through multiple plot turns and Poirot's deductions. The mystery is intriguing enough to keep the reader invested until the very end.",
+        "issues": [
+          "Some events feel slightly disconnected or overly simplistic",
+          "The narrative could benefit from more tension or dramatic escalation"
+        ]
+      },
+      "complexity": {
+        "score": 8.0,
+        "justification": "The plot has multiple layers, including misdirection, a red herring, and a complex plan involving Langley's complicity. The use of the monogrammed handkerchief as evidence adds depth to the mystery.",
+        "issues": [
+          "Some parts feel overly contrived or convenient (e.g., Arlington's 'surprise party' resolution)",
+          "Character development is minimal outside of Poirot and some suspects"
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{ \n  \"surprise\": {\n    \"score\": 6,\n    \"justification\": \"The twist is somewhat surprising due to its complexity and multi-layered nature. However, several clues along the way (e.g., Arlington's frequent glancing at his non-existent watch) hint at Langley's plan and complicity. The final reveal relies on subtle misdirection.\",\n    \"issues\": [\"Some threads are overly complex or too obvious\", \"The 'surprise' comes from cleverness rather than unexpectedness\"]\n  },\n  \"engagement\": {\n    \"score\": 8,\n    \"justification\": \"The story maintains a steady pace, engaging the reader through multiple plot turns and Poirot's deductions. The mystery is intriguing enough to keep the reader invested until the very end.\",\n    \"issues\": [\"Some events feel slightly disconnected or overly simplistic\", \"The narrative could benefit from more tension or dramatic escalation\"]\n  },\n  \"complexity\": {\n    \"score\": 8,\n    \"justification\": \"The plot has multiple layers, including misdirection, a red herring, and a complex plan involving Langley's complicity. The use of the monogrammed handkerchief as evidence adds depth to the mystery.\",\n    \"issues\": [\"Some parts feel overly contrived or convenient (e.g., Arlington's 'surprise party' resolution)\", \"Character development is minimal outside of Poirot and some suspects\"]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5001,
+    "timestamp": "2025-11-03T14:48:33.444949Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_g4_cot",
+    "metrics_evaluated": [
+      "surprise",
+      "engagement",
+      "complexity"
+    ],
+    "results": {
+      "surprise": {
+        "score": 6.0,
+        "justification": "The story has some unexpected twists and turns, but the solution to the mystery is somewhat predictable once you know how Poirot thinks. The reveal that Langley is not who he claims to be, and the fact that Arlington is still alive, are both surprising, but the mechanics of the plot twist could have been more cleverly hidden.",
+        "issues": [
+          "Predictable solution",
+          "Lack of subtlety in hinting at the final revelation"
+        ]
+      },
+      "engagement": {
+        "score": 8.0,
+        "justification": "The story is engaging from start to finish, with a good balance between action and dialogue. Poirot's observations and deductions are fascinating to follow, and the reader is encouraged to piece together the clues along with him.",
+        "issues": []
+      },
+      "complexity": {
+        "score": 7.0,
+        "justification": "The world-building and setting are well-established, and the plot structure is sophisticated enough to keep the reader guessing. The characters have distinct personalities, but there could be more depth in their backstories.",
+        "issues": [
+          "Some minor inconsistencies in character behavior",
+          "Not much thematic layering beyond the mystery itself"
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{ \n  \"surprise\": {\n    \"score\": 6,\n    \"justification\": \"The story has some unexpected twists and turns, but the solution to the mystery is somewhat predictable once you know how Poirot thinks. The reveal that Langley is not who he claims to be, and the fact that Arlington is still alive, are both surprising, but the mechanics of the plot twist could have been more cleverly hidden.\",\n    \"issues\": [\"Predictable solution\", \"Lack of subtlety in hinting at the final revelation\"]\n  },\n  \"engagement\": {\n    \"score\": 8,\n    \"justification\": \"The story is engaging from start to finish, with a good balance between action and dialogue. Poirot's observations and deductions are fascinating to follow, and the reader is encouraged to piece together the clues along with him.\",\n    \"issues\": []\n  },\n  \"complexity\": {\n    \"score\": 7,\n    \"justification\": \"The world-building and setting are well-established, and the plot structure is sophisticated enough to keep the reader guessing. The characters have distinct personalities, but there could be more depth in their backstories.\",\n    \"issues\": [\"Some minor inconsistencies in character behavior\", \"Not much thematic layering beyond the mystery itself\"]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5002,
+    "timestamp": "2025-11-03T14:48:35.852874Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_bf7c7059",
+    "metrics_evaluated": [
+      "fluency"
+    ],
+    "results": {
+      "fluency": {
+        "score": 5.0,
+        "justification": "The story has noticeable problems with readability due to the excessive use of irrelevant tangents and digressions by Hercule Poirot. Despite its engaging tone, the narrative often loses focus on the main mystery and investigation. For example, in Event 3, Poirot's conversation about the theater's architecture and acoustics seems unrelated to the case at hand.",
+        "issues": [
+          "Excessive use of tangents and digressions by Hercule Poirot, making it difficult for readers to follow the main investigation",
+          "Poor pacing and focus on the mystery, with too many irrelevant events and conversations",
+          "Unclear or absent connection between some events and their relevance to the case"
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{\n  \"fluency\": {\n    \"score\": 5,\n    \"justification\": \"The story has noticeable problems with readability due to the excessive use of irrelevant tangents and digressions by Hercule Poirot. Despite its engaging tone, the narrative often loses focus on the main mystery and investigation. For example, in Event 3, Poirot's conversation about the theater's architecture and acoustics seems unrelated to the case at hand.\",\n    \"issues\": [\n      \"Excessive use of tangents and digressions by Hercule Poirot, making it difficult for readers to follow the main investigation\",\n      \"Poor pacing and focus on the mystery, with too many irrelevant events and conversations\",\n      \"Unclear or absent connection between some events and their relevance to the case\"\n    ]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5002,
+    "timestamp": "2025-11-03T14:48:38.265622Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_g1_fewshot",
+    "metrics_evaluated": [
+      "fluency"
+    ],
+    "results": {
+      "fluency": {
+        "score": 2.0,
+        "justification": "The story exhibits numerous grammatical errors, including incorrect verb forms (e.g., 'walked slow', 'he seen'), wrong tenses (e.g., Poirot says he had forgotten Arlington's name in the past tense, but earlier mentioned thinking about oysters), and awkward sentence structures. The narrative flow is often unnatural, with Poirot seemingly unrelated to the mystery until the end.",
+        "issues": [
+          "Incorrect adverb usage",
+          "Wrong verb form (e.g., 'seen' instead of 'saw')",
+          "Inconsistent tense usage",
+          "Unnatural sentence structures and word order",
+          "Poirot's responses seem disconnected from the investigation"
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{\n  \"fluency\": {\n    \"score\": 2,\n    \"justification\": \"The story exhibits numerous grammatical errors, including incorrect verb forms (e.g., 'walked slow', 'he seen'), wrong tenses (e.g., Poirot says he had forgotten Arlington's name in the past tense, but earlier mentioned thinking about oysters), and awkward sentence structures. The narrative flow is often unnatural, with Poirot seemingly unrelated to the mystery until the end.\",\n    \"issues\": [\n      \"Incorrect adverb usage\",\n      \"Wrong verb form (e.g., 'seen' instead of 'saw')\",\n      \"Inconsistent tense usage\",\n      \"Unnatural sentence structures and word order\",\n      \"Poirot's responses seem disconnected from the investigation\"\n    ]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5002,
+    "timestamp": "2025-11-03T14:48:40.527906Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_g1_cot",
+    "metrics_evaluated": [
+      "fluency"
+    ],
+    "results": {
+      "fluency": {
+        "score": 4.0,
+        "justification": "The story has some grammatical errors and awkward sentence structures that disrupt the flow of the narrative. Poirot's conversations with various characters are often meandering and lack focus.",
+        "issues": [
+          "Verb tense inconsistency (e.g., 'Poirot nodded. Mais oui, Inspector. Most unfortunate. I have been thinking about the oysters...'",
+          "Subject-verb agreement errors (e.g., 'The universe is full of mysteries, and we are but small creatures trying to understand it.' - incorrect pronoun usage)",
+          "Lack of sentence variety and transitions between events"
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{\n  \"fluency\": {\n    \"score\": 4,\n    \"justification\": \"The story has some grammatical errors and awkward sentence structures that disrupt the flow of the narrative. Poirot's conversations with various characters are often meandering and lack focus.\",\n    \"issues\": [\n      \"Verb tense inconsistency (e.g., 'Poirot nodded. Mais oui, Inspector. Most unfortunate. I have been thinking about the oysters...'\", \n      \"Subject-verb agreement errors (e.g., 'The universe is full of mysteries, and we are but small creatures trying to understand it.' - incorrect pronoun usage)\",\n      \"Lack of sentence variety and transitions between events\"\n    ]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5002,
+    "timestamp": "2025-11-03T14:48:44.147448Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_be5d4579",
+    "metrics_evaluated": [
+      "coherence",
+      "logicality"
+    ],
+    "results": {
+      "coherence": {
+        "score": 3.0,
+        "justification": "The story lacks coherence due to Poirot's inconsistent focus and lack of attention to the investigation. He frequently digresses into unrelated topics such as food, architecture, and cooking techniques, making it difficult to follow his train of thought.",
+        "issues": [
+          "Poirot fails to investigate the crime scene properly, instead focusing on trivial matters like oysters and croissants.",
+          "He ignores crucial evidence, such as the cryptic note 'Marigold', and shows no interest in solving the murder.",
+          "The story jumps abruptly between events without a clear narrative flow, making it hard to understand what's happening."
+        ]
+      },
+      "logicality": {
+        "score": 2.0,
+        "justification": "Poirot's behavior is illogical throughout the story. He fails to connect seemingly unrelated clues and shows no understanding of forensic science or investigative procedures.",
+        "issues": [
+          "He makes wild, unfounded accusations about Arlington's death without any evidence, showing a lack of critical thinking skills.",
+          "His reasoning is often circular, where he claims to be investigating one thing but ends up discussing something completely unrelated.",
+          "Poirot shows no interest in gathering evidence or interviewing witnesses properly, instead getting sidetracked by trivial matters."
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{\n  \"coherence\": {\n    \"score\": 3,\n    \"justification\": \"The story lacks coherence due to Poirot's inconsistent focus and lack of attention to the investigation. He frequently digresses into unrelated topics such as food, architecture, and cooking techniques, making it difficult to follow his train of thought.\",\n    \"issues\": [\n      \"Poirot fails to investigate the crime scene properly, instead focusing on trivial matters like oysters and croissants.\",\n      \"He ignores crucial evidence, such as the cryptic note 'Marigold', and shows no interest in solving the murder.\",\n      \"The story jumps abruptly between events without a clear narrative flow, making it hard to understand what's happening.\"\n    ]\n  },\n  \"logicality\": {\n    \"score\": 2,\n    \"justification\": \"Poirot's behavior is illogical throughout the story. He fails to connect seemingly unrelated clues and shows no understanding of forensic science or investigative procedures.\",\n    \"issues\": [\n      \"He makes wild, unfounded accusations about Arlington's death without any evidence, showing a lack of critical thinking skills.\",\n      \"His reasoning is often circular, where he claims to be investigating one thing but ends up discussing something completely unrelated.\",\n      \"Poirot shows no interest in gathering evidence or interviewing witnesses properly, instead getting sidetracked by trivial matters.\"\n    ]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5002,
+    "timestamp": "2025-11-03T14:48:46.969835Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_g2_fewshot",
+    "metrics_evaluated": [
+      "coherence",
+      "logicality"
+    ],
+    "results": {
+      "coherence": {
+        "score": 2.0,
+        "justification": "Narrative flow is disrupted by frequent changes in topic and lack of logical progression from clues to deduction.",
+        "issues": [
+          "Unrelated side conversations (e.g., oysters, garden roses, architecture) obscure investigation progress",
+          "Poirot's apparent disinterest in solving the case leads to confusion about his role"
+        ]
+      },
+      "logicality": {
+        "score": 1.0,
+        "justification": "Absence of clear causal reasoning and temporal logic. Events occur without logical explanation or connection.",
+        "issues": [
+          "Causal impossibility: Poirot's unrelated discussions do not contribute to solving the case",
+          "Defies commonsense time constraints: Poirot seems more interested in trivial topics than the murder investigation"
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{  \n  \"coherence\": {  \n    \"score\": 2,  \n    \"justification\": \"Narrative flow is disrupted by frequent changes in topic and lack of logical progression from clues to deduction.\",  \n    \"issues\": [  \n      \"Unrelated side conversations (e.g., oysters, garden roses, architecture) obscure investigation progress\",  \n      \"Poirot's apparent disinterest in solving the case leads to confusion about his role\"  \n    ]  \n  },  \n  \"logicality\": {  \n    \"score\": 1,  \n    \"justification\": \"Absence of clear causal reasoning and temporal logic. Events occur without logical explanation or connection.\",  \n    \"issues\": [  \n      \"Causal impossibility: Poirot's unrelated discussions do not contribute to solving the case\",  \n      \"Defies commonsense time constraints: Poirot seems more interested in trivial topics than the murder investigation\"  \n    ]  \n  }  \n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5002,
+    "timestamp": "2025-11-03T14:48:50.054844Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_g2_cot",
+    "metrics_evaluated": [
+      "coherence",
+      "logicality"
+    ],
+    "results": {
+      "coherence": {
+        "score": 4.0,
+        "justification": "The story follows a sequence of events that appear to be part of an investigation into the murder of Mr. Arlington. However, the narrative is marred by Poirot's consistent digressions and lack of focus on the case at hand.",
+        "issues": [
+          "Poirot's behavior is inconsistent with what one would expect from a detective investigating a murder.",
+          "The story meanders through various unrelated topics, such as gardening, architecture, wine, and cooking techniques."
+        ]
+      },
+      "logicality": {
+        "score": 3.0,
+        "justification": "While the story does attempt to follow some causal relationships between events (e.g., Poirot's observations leading to his conclusions), it is undermined by Poirot's illogical behavior and lack of attention to detail.",
+        "issues": [
+          "Poirot fails to investigate any potential leads or evidence related to the murder.",
+          "He consistently fails to connect the dots between seemingly relevant pieces of information, instead choosing to pursue unrelated topics."
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{ \n  \"coherence\": {\n    \"score\": 4,\n    \"justification\": \"The story follows a sequence of events that appear to be part of an investigation into the murder of Mr. Arlington. However, the narrative is marred by Poirot's consistent digressions and lack of focus on the case at hand.\",\n    \"issues\": [\"Poirot's behavior is inconsistent with what one would expect from a detective investigating a murder.\", \n                \"The story meanders through various unrelated topics, such as gardening, architecture, wine, and cooking techniques.\"]\n  },\n  \"logicality\": {\n    \"score\": 3,\n    \"justification\": \"While the story does attempt to follow some causal relationships between events (e.g., Poirot's observations leading to his conclusions), it is undermined by Poirot's illogical behavior and lack of attention to detail.\",\n    \"issues\": [\"Poirot fails to investigate any potential leads or evidence related to the murder.\", \n                \"He consistently fails to connect the dots between seemingly relevant pieces of information, instead choosing to pursue unrelated topics.\"]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5002,
+    "timestamp": "2025-11-03T14:48:53.835329Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_f432abd7",
+    "metrics_evaluated": [
+      "relevance",
+      "empathy"
+    ],
+    "results": {
+      "relevance": {
+        "score": 2.0,
+        "justification": "The story has some elements of the detective genre, such as Hercule Poirot's investigation and Inspector Japp's involvement. However, it deviates significantly from conventional detective story structure and tropes. The focus on Poirot's eccentricities and tangential conversations detracts from the mystery and makes it difficult to follow.",
+        "issues": [
+          "The story fails to establish a clear mystery or central question to solve.",
+          "Poirot's behavior is more focused on showcasing his eccentricities than on investigating the crime.",
+          "The investigation is meandering and lacks coherence, making it hard for the reader to follow."
+        ]
+      },
+      "empathy": {
+        "score": 1.0,
+        "justification": "The story has a lack of emotional clarity and connection with the characters. Poirot's reactions and interactions come across as artificial and lacking in empathy. The other characters seem more like caricatures or props rather than fully fleshed-out individuals.",
+        "issues": [
+          "Poirot's conversations often feel like non-sequiturs, making it difficult to understand his motivations or emotions.",
+          "The other characters are underdeveloped and lack distinct personalities or emotional arcs.",
+          "The story fails to create a sense of tension or urgency, making the mystery feel inconsequential."
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{\n  \"relevance\": {\n    \"score\": 2,\n    \"justification\": \"The story has some elements of the detective genre, such as Hercule Poirot's investigation and Inspector Japp's involvement. However, it deviates significantly from conventional detective story structure and tropes. The focus on Poirot's eccentricities and tangential conversations detracts from the mystery and makes it difficult to follow.\",\n    \"issues\": [\n      \"The story fails to establish a clear mystery or central question to solve.\",\n      \"Poirot's behavior is more focused on showcasing his eccentricities than on investigating the crime.\",\n      \"The investigation is meandering and lacks coherence, making it hard for the reader to follow.\"\n    ]\n  },\n  \"empathy\": {\n    \"score\": 1,\n    \"justification\": \"The story has a lack of emotional clarity and connection with the characters. Poirot's reactions and interactions come across as artificial and lacking in empathy. The other characters seem more like caricatures or props rather than fully fleshed-out individuals.\",\n    \"issues\": [\n      \"Poirot's conversations often feel like non-sequiturs, making it difficult to understand his motivations or emotions.\",\n      \"The other characters are underdeveloped and lack distinct personalities or emotional arcs.\",\n      \"The story fails to create a sense of tension or urgency, making the mystery feel inconsequential.\"\n    ]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5002,
+    "timestamp": "2025-11-03T14:48:56.365508Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_g3_fewshot",
+    "metrics_evaluated": [
+      "relevance",
+      "empathy"
+    ],
+    "results": {
+      "relevance": {
+        "score": 2.0,
+        "justification": "Detective genre elements present: detective protagonist (Hercule Poirot), crime (poisoned lawyer), investigation setup. However, the story deviates significantly from typical detective fiction in its handling of clues and resolution.",
+        "issues": [
+          "Inconsistent tone and focus",
+          "Lack of clear investigation or clue analysis",
+          "Unconventional resolution"
+        ]
+      },
+      "empathy": {
+        "score": 1.0,
+        "justification": "Minimal emotional content. Poirot's actions are driven more by whimsy and eccentricity than genuine concern for the case or those affected.",
+        "issues": [
+          "Lack of emotional investment in characters",
+          "No meaningful character reactions to events"
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{  \n  \"relevance\": {  \n    \"score\": 2,\n    \"justification\": \"Detective genre elements present: detective protagonist (Hercule Poirot), crime (poisoned lawyer), investigation setup. However, the story deviates significantly from typical detective fiction in its handling of clues and resolution.\",\n    \"issues\": [\"Inconsistent tone and focus\", \"Lack of clear investigation or clue analysis\", \"Unconventional resolution\"]\n  },\n  \"empathy\": {  \n    \"score\": 1,\n    \"justification\": \"Minimal emotional content. Poirot's actions are driven more by whimsy and eccentricity than genuine concern for the case or those affected.\",\n    \"issues\": [\"Lack of emotional investment in characters\", \"No meaningful character reactions to events\"]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5002,
+    "timestamp": "2025-11-03T14:48:59.046570Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_g3_cot",
+    "metrics_evaluated": [
+      "relevance",
+      "empathy"
+    ],
+    "results": {
+      "relevance": {
+        "score": 2.0,
+        "justification": "The story has some elements of the detective genre, such as Hercule Poirot and Inspector Japp investigating a crime scene. However, it deviates from traditional detective fiction by not following a coherent mystery structure, instead meandering through unrelated topics like cooking, gardening, and the weather.",
+        "issues": [
+          "Lack of clear setup and resolution",
+          "Unconventional investigation methods"
+        ]
+      },
+      "empathy": {
+        "score": 1.0,
+        "justification": "The story attempts to convey character emotions, but it does so in a way that feels insincere and mocking. Hercule Poirot's actions are meant to be humorous and quirky, but they come across as more annoying than endearing.",
+        "issues": [
+          "Unbelievable emotional reactions",
+          "Lack of clear character motivations"
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{ \n  \"relevance\": {\n    \"score\": 2,\n    \"justification\": \"The story has some elements of the detective genre, such as Hercule Poirot and Inspector Japp investigating a crime scene. However, it deviates from traditional detective fiction by not following a coherent mystery structure, instead meandering through unrelated topics like cooking, gardening, and the weather.\",\n    \"issues\": [\"Lack of clear setup and resolution\", \"Unconventional investigation methods\"]\n  },\n  \"empathy\": {\n    \"score\": 1,\n    \"justification\": \"The story attempts to convey character emotions, but it does so in a way that feels insincere and mocking. Hercule Poirot's actions are meant to be humorous and quirky, but they come across as more annoying than endearing.\",\n    \"issues\": [\"Unbelievable emotional reactions\", \"Lack of clear character motivations\"]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5002,
+    "timestamp": "2025-11-03T14:49:04.181841Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_2b1e3ae8",
+    "metrics_evaluated": [
+      "surprise",
+      "engagement",
+      "complexity"
+    ],
+    "results": {
+      "surprise": {
+        "score": 3.0,
+        "justification": "The story's twists and turns are predictable and lack any real surprise. Poirot's antics and comments about various topics (e.g., cooking, gardening, wine) seem to be intentionally distracting from the investigation. The reveal of the killer is not surprising at all, as Japp handles it with evidence and witness testimony.",
+        "issues": [
+          "The story relies too heavily on Poirot's eccentricities to create suspense and confusion, but these distractions don't contribute to a compelling mystery.",
+          "The lack of meaningful clues or red herrings makes the investigation feel perfunctory and lacking in tension."
+        ]
+      },
+      "engagement": {
+        "score": 4.0,
+        "justification": "While the story maintains some interest, it struggles to hold reader investment due to Poirot's bizarre behavior. The pacing is uneven, with long stretches of meandering conversation that fail to advance the plot. Some narrative hooks are present (e.g., the missing hat), but they're not developed or resolved in a satisfying way.",
+        "issues": [
+          "Poirot's actions and comments often disrupt the story's momentum, making it hard for readers to become fully engaged with the mystery.",
+          "The supporting characters, except for Japp, are underdeveloped and lack distinct personalities."
+        ]
+      },
+      "complexity": {
+        "score": 2.0,
+        "justification": "The world-building is minimal, and there's little depth in the plot or character development. Poirot's eccentricities and comments serve as a distraction rather than adding to the story's complexity. The setting of the Roman Theatre provides some background information, but it's not explored further.",
+        "issues": [
+          "There's no clear motivation for the murder, and the 'Marigold' note is left unexplained until the end (if even then).",
+          "The investigation feels shallow, with few meaningful clues or plot twists."
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{\n  \"surprise\": {\n    \"score\": 3,\n    \"justification\": \"The story's twists and turns are predictable and lack any real surprise. Poirot's antics and comments about various topics (e.g., cooking, gardening, wine) seem to be intentionally distracting from the investigation. The reveal of the killer is not surprising at all, as Japp handles it with evidence and witness testimony.\",\n    \"issues\": [\n      \"The story relies too heavily on Poirot's eccentricities to create suspense and confusion, but these distractions don't contribute to a compelling mystery.\",\n      \"The lack of meaningful clues or red herrings makes the investigation feel perfunctory and lacking in tension.\"\n    ]\n  },\n  \"engagement\": {\n    \"score\": 4,\n    \"justification\": \"While the story maintains some interest, it struggles to hold reader investment due to Poirot's bizarre behavior. The pacing is uneven, with long stretches of meandering conversation that fail to advance the plot. Some narrative hooks are present (e.g., the missing hat), but they're not developed or resolved in a satisfying way.\",\n    \"issues\": [\n      \"Poirot's actions and comments often disrupt the story's momentum, making it hard for readers to become fully engaged with the mystery.\",\n      \"The supporting characters, except for Japp, are underdeveloped and lack distinct personalities.\"\n    ]\n  },\n  \"complexity\": {\n    \"score\": 2,\n    \"justification\": \"The world-building is minimal, and there's little depth in the plot or character development. Poirot's eccentricities and comments serve as a distraction rather than adding to the story's complexity. The setting of the Roman Theatre provides some background information, but it's not explored further.\",\n    \"issues\": [\n      \"There's no clear motivation for the murder, and the 'Marigold' note is left unexplained until the end (if even then).\",\n      \"The investigation feels shallow, with few meaningful clues or plot twists.\"\n    ]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5002,
+    "timestamp": "2025-11-03T14:49:08.454668Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_g4_fewshot",
+    "metrics_evaluated": [
+      "surprise",
+      "engagement",
+      "complexity"
+    ],
+    "results": {
+      "surprise": {
+        "score": 2.0,
+        "justification": "No significant plot twist or unexpected revelation. Poirot's 'deduction' is vague and unconvincing. He seems more interested in trivialities than solving the case.",
+        "issues": [
+          "Vague and unsatisfying resolution",
+          "Poirot's behavior raises questions about his competence and attention to detail",
+          "No meaningful connection between Poirot's actions and the solution"
+        ]
+      },
+      "engagement": {
+        "score": 4.0,
+        "justification": "The story has some moments of curiosity, like Poirot's seemingly irrelevant questions or his focus on trivial matters. However, these are not enough to maintain consistent engagement.",
+        "issues": [
+          "Pacing is too slow and meandering, making it hard to stay invested",
+          "Lack of clear tension or suspense",
+          "Poirot's eccentricities become annoying rather than charming"
+        ]
+      },
+      "complexity": {
+        "score": 6.0,
+        "justification": "The story has a decent level of complexity due to Poirot's idiosyncratic behavior and the multiple threads of inquiry. However, these elements are not fully developed or integrated into a cohesive narrative.",
+        "issues": [
+          "Poirot's character is more caricature than character",
+          "Lack of clear connection between Poirot's actions and the mystery at hand",
+          "Too much focus on Poirot's trivial interests, detracting from the investigation"
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{\n  \"surprise\": {\n    \"score\": 2,\n    \"justification\": \"No significant plot twist or unexpected revelation. Poirot's 'deduction' is vague and unconvincing. He seems more interested in trivialities than solving the case.\",\n    \"issues\": [\n      \"Vague and unsatisfying resolution\",\n      \"Poirot's behavior raises questions about his competence and attention to detail\",\n      \"No meaningful connection between Poirot's actions and the solution\"\n    ]\n  },\n  \"engagement\": {\n    \"score\": 4,\n    \"justification\": \"The story has some moments of curiosity, like Poirot's seemingly irrelevant questions or his focus on trivial matters. However, these are not enough to maintain consistent engagement.\",\n    \"issues\": [\n      \"Pacing is too slow and meandering, making it hard to stay invested\",\n      \"Lack of clear tension or suspense\",\n      \"Poirot's eccentricities become annoying rather than charming\"\n    ]\n  },\n  \"complexity\": {\n    \"score\": 6,\n    \"justification\": \"The story has a decent level of complexity due to Poirot's idiosyncratic behavior and the multiple threads of inquiry. However, these elements are not fully developed or integrated into a cohesive narrative.\",\n    \"issues\": [\n      \"Poirot's character is more caricature than character\",\n      \"Lack of clear connection between Poirot's actions and the mystery at hand\",\n      \"Too much focus on Poirot's trivial interests, detracting from the investigation\"\n    ]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5002,
+    "timestamp": "2025-11-03T14:49:11.644772Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_g4_cot",
+    "metrics_evaluated": [
+      "surprise",
+      "engagement",
+      "complexity"
+    ],
+    "results": {
+      "surprise": {
+        "score": 2.0,
+        "justification": "The story's conclusion is predictable and lacks unexpected twists. Poirot's investigation is a series of meandering conversations that fail to reveal any significant clues until the very end.",
+        "issues": [
+          "Lack of plot twists",
+          "Unengaging investigation"
+        ]
+      },
+      "engagement": {
+        "score": 4.0,
+        "justification": "The story starts strong with the introduction of Hercule Poirot, but quickly devolves into a series of meandering conversations that fail to engage the reader. The pacing is slow and the narrative hooks are weak.",
+        "issues": [
+          "Slow pacing",
+          "Weak narrative hooks"
+        ]
+      },
+      "complexity": {
+        "score": 6.0,
+        "justification": "The story has some level of complexity in its world-building, but it's not fully explored. The setting of the Roman Theatre is richly detailed, and Poirot's character is well-developed, but the plot itself lacks depth.",
+        "issues": [
+          "Lack of thematic layers",
+          "Underdeveloped plot"
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{ \n  \"surprise\": {\n    \"score\": 2,\n    \"justification\": \"The story's conclusion is predictable and lacks unexpected twists. Poirot's investigation is a series of meandering conversations that fail to reveal any significant clues until the very end.\",\n    \"issues\": [\"Lack of plot twists\", \"Unengaging investigation\"]\n  },\n  \"engagement\": {\n    \"score\": 4,\n    \"justification\": \"The story starts strong with the introduction of Hercule Poirot, but quickly devolves into a series of meandering conversations that fail to engage the reader. The pacing is slow and the narrative hooks are weak.\",\n    \"issues\": [\"Slow pacing\", \"Weak narrative hooks\"]\n  },\n  \"complexity\": {\n    \"score\": 6,\n    \"justification\": \"The story has some level of complexity in its world-building, but it's not fully explored. The setting of the Roman Theatre is richly detailed, and Poirot's character is well-developed, but the plot itself lacks depth.\",\n    \"issues\": [\"Lack of thematic layers\", \"Underdeveloped plot\"]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5003,
+    "timestamp": "2025-11-03T14:49:13.496185Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_bf7c7059",
+    "metrics_evaluated": [
+      "fluency"
+    ],
+    "results": {
+      "fluency": {
+        "score": 5.0,
+        "justification": "The story has noticeable problems with readability due to its simplistic and repetitive structure, which makes it feel more like a series of vignettes rather than a cohesive narrative. Additionally, the dialogue is often stilted and lacks variation in tone or style.",
+        "issues": [
+          "Repetitive use of simple sentences and phrases such as 'I see' and 'Yes'",
+          "Lack of descriptive language to create atmosphere or immerse the reader",
+          "Some character interactions feel forced or unnatural, such as Poirot's conversations with Inspector Japp"
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{\n  \"fluency\": {\n    \"score\": 5,\n    \"justification\": \"The story has noticeable problems with readability due to its simplistic and repetitive structure, which makes it feel more like a series of vignettes rather than a cohesive narrative. Additionally, the dialogue is often stilted and lacks variation in tone or style.\",\n    \"issues\": [\n      \"Repetitive use of simple sentences and phrases such as 'I see' and 'Yes'\",\n      \"Lack of descriptive language to create atmosphere or immerse the reader\",\n      \"Some character interactions feel forced or unnatural, such as Poirot's conversations with Inspector Japp\"\n    ]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5003,
+    "timestamp": "2025-11-03T14:49:15.582869Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_g1_fewshot",
+    "metrics_evaluated": [
+      "fluency"
+    ],
+    "results": {
+      "fluency": {
+        "score": 5.0,
+        "justification": "While the story has a clear structure and follows a logical flow, there are several issues with grammatical correctness and sentence structure. Some sentences are repetitive or wordy, and there is room for improvement in vocabulary and style.",
+        "issues": [
+          "Overuse of simple sentences (e.g., 'Poirot nodded', 'I see')",
+          "Repetitive phraseology (e.g., 'Yes, I see that' repeated throughout)",
+          "Lack of descriptive language to engage the reader",
+          "Some sentence structures are choppy or unnatural (e.g., 'He went to another theater. He talked to someone there.')"
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{\n  \"fluency\": {\n    \"score\": 5,\n    \"justification\": \"While the story has a clear structure and follows a logical flow, there are several issues with grammatical correctness and sentence structure. Some sentences are repetitive or wordy, and there is room for improvement in vocabulary and style.\",\n    \"issues\": [\n      \"Overuse of simple sentences (e.g., 'Poirot nodded', 'I see')\",\n      \"Repetitive phraseology (e.g., 'Yes, I see that' repeated throughout)\",\n      \"Lack of descriptive language to engage the reader\",\n      \"Some sentence structures are choppy or unnatural (e.g., 'He went to another theater. He talked to someone there.')\"\n    ]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5003,
+    "timestamp": "2025-11-03T14:49:17.126805Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_g1_cot",
+    "metrics_evaluated": [
+      "fluency"
+    ],
+    "results": {
+      "fluency": {
+        "score": 6.0,
+        "justification": "The story has some grammatical errors and lacks natural flow, making it difficult to follow at times. However, the narrative voice is consistent with Hercule Poirot's character, and the vocabulary is generally appropriate for a detective story.",
+        "issues": [
+          "Inconsistent verb tense (e.g., 'Poirot nodded' vs. 'Poirot said'),"
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{\n  \"fluency\": {\n    \"score\": 6,\n    \"justification\": \"The story has some grammatical errors and lacks natural flow, making it difficult to follow at times. However, the narrative voice is consistent with Hercule Poirot's character, and the vocabulary is generally appropriate for a detective story.\",\n    \"issues\": [\n      \"Inconsistent verb tense (e.g., 'Poirot nodded' vs. 'Poirot said'),\" \n     \t]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5003,
+    "timestamp": "2025-11-03T14:49:20.743316Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_be5d4579",
+    "metrics_evaluated": [
+      "coherence",
+      "logicality"
+    ],
+    "results": {
+      "coherence": {
+        "score": 6.0,
+        "justification": "The story has some inconsistencies in the timeline and character interactions, but it is generally followable. For example, Event 5 seems out of place, and it's unclear why Poirot visits another theater. Additionally, some characters' responses to Poirot's questions feel repetitive or uninformative.",
+        "issues": [
+          "Inconsistent use of timestamps: Events seem to occur without a clear timeline",
+          "Unnecessary subplots: Visiting another theater (Event 5) doesn't contribute significantly to the main mystery",
+          "Underutilized clues: The 'Marigold' note is mentioned but not explored further"
+        ]
+      },
+      "logicality": {
+        "score": 7.0,
+        "justification": "The story has some logical flaws, but Poirot's deductions are generally sound. For example, the conclusion that Langley poisoned Arlington and used the hat to distract from the crime is plausible. However, some of Poirot's statements feel like non-sequiturs or lack concrete evidence.",
+        "issues": [
+          "Lack of clear motive: The story doesn't provide a compelling reason for Langley to kill Arlington",
+          "Convenient coincidences: Langley just happens to sit behind Arlington and have the handkerchief with him",
+          "Unnecessary complexity: The 'Marigold' note is introduced but ultimately not crucial to the solution"
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{ \n  \"coherence\": { \n    \"score\": 6,\n    \"justification\": \"The story has some inconsistencies in the timeline and character interactions, but it is generally followable. For example, Event 5 seems out of place, and it's unclear why Poirot visits another theater. Additionally, some characters' responses to Poirot's questions feel repetitive or uninformative.\",\n    \"issues\": [\n      \"Inconsistent use of timestamps: Events seem to occur without a clear timeline\",\n      \"Unnecessary subplots: Visiting another theater (Event 5) doesn't contribute significantly to the main mystery\",\n      \"Underutilized clues: The 'Marigold' note is mentioned but not explored further\"\n    ]\n  },\n  \"logicality\": { \n    \"score\": 7,\n    \"justification\": \"The story has some logical flaws, but Poirot's deductions are generally sound. For example, the conclusion that Langley poisoned Arlington and used the hat to distract from the crime is plausible. However, some of Poirot's statements feel like non-sequiturs or lack concrete evidence.\",\n    \"issues\": [\n      \"Lack of clear motive: The story doesn't provide a compelling reason for Langley to kill Arlington\",\n      \"Convenient coincidences: Langley just happens to sit behind Arlington and have the handkerchief with him\",\n      \"Unnecessary complexity: The 'Marigold' note is introduced but ultimately not crucial to the solution\"\n    ]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5003,
+    "timestamp": "2025-11-03T14:49:23.377146Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_g2_fewshot",
+    "metrics_evaluated": [
+      "coherence",
+      "logicality"
+    ],
+    "results": {
+      "coherence": {
+        "score": 6.0,
+        "justification": "Some logical connections are missing, but the overall narrative flow is maintained. However, there are issues with the presentation and resolution of clues.",
+        "issues": [
+          "Lack of temporal progression: events occur without clear sequence or timing",
+          "Unclear connection between hat disappearance and poisoning",
+          "Unresolved plot thread: cryptic note 'Marigold' remains unexplained"
+        ]
+      },
+      "logicality": {
+        "score": 5.0,
+        "justification": "Causal reasoning is partially followed, but there are significant gaps in the explanation. The solution relies on a series of disconnected clues and events.",
+        "issues": [
+          "Lack of clear cause-and-effect relationships between events",
+          "Arbitrary connection between hat disappearance and poisoning",
+          "Unresolved contradiction: if Langley poisoned Arlington when he took the hat, why did Poirot need to deduce it from separate clues?"
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{ \n  \"coherence\": {\n    \"score\": 6,\n    \"justification\": \"Some logical connections are missing, but the overall narrative flow is maintained. However, there are issues with the presentation and resolution of clues.\",\n    \"issues\": [\n      \"Lack of temporal progression: events occur without clear sequence or timing\",\n      \"Unclear connection between hat disappearance and poisoning\",\n      \"Unresolved plot thread: cryptic note 'Marigold' remains unexplained\"\n    ]\n  },\n  \"logicality\": {\n    \"score\": 5,\n    \"justification\": \"Causal reasoning is partially followed, but there are significant gaps in the explanation. The solution relies on a series of disconnected clues and events.\",\n    \"issues\": [\n      \"Lack of clear cause-and-effect relationships between events\",\n      \"Arbitrary connection between hat disappearance and poisoning\",\n      \"Unresolved contradiction: if Langley poisoned Arlington when he took the hat, why did Poirot need to deduce it from separate clues?\"\n    ]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5003,
+    "timestamp": "2025-11-03T14:49:25.978262Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_g2_cot",
+    "metrics_evaluated": [
+      "coherence",
+      "logicality"
+    ],
+    "results": {
+      "coherence": {
+        "score": 8.0,
+        "justification": "The story follows a logical sequence of events with clear cause-effect relationships. However, some transitions between events feel abrupt or lack sufficient context. For example, Event 5 is not explicitly connected to the previous event, and Poirot's visit to another theater seems unexplained.",
+        "issues": [
+          "Abrupt transition between Events 4 and 5",
+          "Lack of explanation for Poirot's actions in Event 5"
+        ]
+      },
+      "logicality": {
+        "score": 6.0,
+        "justification": "The story has some logical inconsistencies, such as the fact that the poisoned lawyer was able to leave his seat without anyone noticing. Additionally, the use of a cryptic note with just one word ('Marigold') seems unconvincing as a plot device.",
+        "issues": [
+          "Unexplained poisoning mechanism",
+          "Cryptic note feels like a contrived plot device"
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{\n  \"coherence\": {\n    \"score\": 8,\n    \"justification\": \"The story follows a logical sequence of events with clear cause-effect relationships. However, some transitions between events feel abrupt or lack sufficient context. For example, Event 5 is not explicitly connected to the previous event, and Poirot's visit to another theater seems unexplained.\",\n    \"issues\": [\"Abrupt transition between Events 4 and 5\", \"Lack of explanation for Poirot's actions in Event 5\"]\n  },\n  \"logicality\": {\n    \"score\": 6,\n    \"justification\": \"The story has some logical inconsistencies, such as the fact that the poisoned lawyer was able to leave his seat without anyone noticing. Additionally, the use of a cryptic note with just one word ('Marigold') seems unconvincing as a plot device.\",\n    \"issues\": [\"Unexplained poisoning mechanism\", \"Cryptic note feels like a contrived plot device\"]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5003,
+    "timestamp": "2025-11-03T14:49:29.240464Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_f432abd7",
+    "metrics_evaluated": [
+      "relevance",
+      "empathy"
+    ],
+    "results": {
+      "relevance": {
+        "score": 6.0,
+        "justification": "The story follows a basic detective structure with a crime scene, investigation, and revelation of the culprit's identity. However, it lacks complexity in plot and character development, and some events feel overly simplistic or convenient (e.g., Poirot's ability to deduce the motive and method from seemingly unrelated clues). The missing hat serves as a weak MacGuffin.",
+        "issues": [
+          "Lack of complexity in plot",
+          "Convenient plot devices (e.g., Poirot's deductions)",
+          "Weak use of detective genre conventions"
+        ]
+      },
+      "empathy": {
+        "score": 4.0,
+        "justification": "Characters' emotions are not well-explored, and their reactions feel generic or unconvincing. For example, when Poirot is informed of the murder, he simply nods without any emotional response. Similarly, when Langley is accused, he accepts his guilt without much tension or conflict. The only character with some emotional depth is David Greene, who seems suspicious but ultimately reveals nothing.",
+        "issues": [
+          "Lack of emotional expression from characters",
+          "Unconvincing reactions to major plot points",
+          "Underdeveloped character motivations"
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{\n  \"relevance\": {\n    \"score\": 6,\n    \"justification\": \"The story follows a basic detective structure with a crime scene, investigation, and revelation of the culprit's identity. However, it lacks complexity in plot and character development, and some events feel overly simplistic or convenient (e.g., Poirot's ability to deduce the motive and method from seemingly unrelated clues). The missing hat serves as a weak MacGuffin.\",\n    \"issues\": [\n      \"Lack of complexity in plot\",\n      \"Convenient plot devices (e.g., Poirot's deductions)\",\n      \"Weak use of detective genre conventions\"\n    ]\n  },\n  \"empathy\": {\n    \"score\": 4,\n    \"justification\": \"Characters' emotions are not well-explored, and their reactions feel generic or unconvincing. For example, when Poirot is informed of the murder, he simply nods without any emotional response. Similarly, when Langley is accused, he accepts his guilt without much tension or conflict. The only character with some emotional depth is David Greene, who seems suspicious but ultimately reveals nothing.\",\n    \"issues\": [\n      \"Lack of emotional expression from characters\",\n      \"Unconvincing reactions to major plot points\",\n      \"Underdeveloped character motivations\"\n    ]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5003,
+    "timestamp": "2025-11-03T14:49:31.713218Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_g3_fewshot",
+    "metrics_evaluated": [
+      "relevance",
+      "empathy"
+    ],
+    "results": {
+      "relevance": {
+        "score": 7.0,
+        "justification": "Strong detective genre elements: crime (poisoning), investigator protagonist, mystery setup, investigation, and resolution. However, the story follows a predictable pattern and lacks complexity, surprise, or engagement.",
+        "issues": [
+          "Predictable plot",
+          "Lack of surprise or twist",
+          "Overly simplistic"
+        ]
+      },
+      "empathy": {
+        "score": 6.0,
+        "justification": "Some emotional content is present, but it's mostly superficial. The reader witnesses Poirot's investigations and interactions with suspects, but the emotions are not deeply explored or nuanced. Poirot's conclusions are stated without much inner conflict or tension.",
+        "issues": [
+          "Superficial character development",
+          "Lack of meaningful emotional reactions",
+          "Poirot's thoughts and feelings are mostly absent"
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{ \n  \"relevance\": {\n    \"score\": 7,\n    \"justification\": \"Strong detective genre elements: crime (poisoning), investigator protagonist, mystery setup, investigation, and resolution. However, the story follows a predictable pattern and lacks complexity, surprise, or engagement.\",\n    \"issues\": [\"Predictable plot\", \"Lack of surprise or twist\", \"Overly simplistic\"]\n  },\n  \"empathy\": {\n    \"score\": 6,\n    \"justification\": \"Some emotional content is present, but it's mostly superficial. The reader witnesses Poirot's investigations and interactions with suspects, but the emotions are not deeply explored or nuanced. Poirot's conclusions are stated without much inner conflict or tension.\",\n    \"issues\": [\"Superficial character development\", \"Lack of meaningful emotional reactions\", \"Poirot's thoughts and feelings are mostly absent\"]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5003,
+    "timestamp": "2025-11-03T14:49:35.472277Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_g3_cot",
+    "metrics_evaluated": [
+      "relevance",
+      "empathy"
+    ],
+    "results": {
+      "relevance": {
+        "score": 8.0,
+        "justification": "The story follows the typical detective genre elements, with a mystery to be solved, clues to be found, and an investigator (Hercule Poirot) who gathers information and pieces together the events. The structure of the story adheres to the standard setup-investigation-resolution pattern. However, there is some deviation from the classic detective fiction theme in that the motives for the crime are relatively straightforward and not overly complex. ",
+        "issues": [
+          "The story relies heavily on convenient coincidences (e.g., the note with 'Marigold' written in red ink) rather than clever deductions or elaborate plot twists, which is a departure from more engaging detective fiction."
+        ]
+      },
+      "empathy": {
+        "score": 6.0,
+        "justification": "The story attempts to convey character emotions and reactions through dialogue, but they are often brief and lack depth. For instance, when Hercule Poirot is informed of the lawyer's death, his response is simply 'Yes, I see that.' Similarly, when Inspector Japp says 'Good work, Poirot,' Poirot replies with a simple 'Yes.' The story also fails to provide sufficient emotional context for some characters' motivations. For example, why did Robert Langley poison the lawyer and take the hat? What was his motive?",
+        "issues": [
+          "Some character emotions are not believably conveyed (e.g., Poirot's reactions seem too detached)."
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{ \n  \"relevance\": {\n    \"score\": 8,\n    \"justification\": \"The story follows the typical detective genre elements, with a mystery to be solved, clues to be found, and an investigator (Hercule Poirot) who gathers information and pieces together the events. The structure of the story adheres to the standard setup-investigation-resolution pattern. However, there is some deviation from the classic detective fiction theme in that the motives for the crime are relatively straightforward and not overly complex. \",\n    \"issues\": [\n      \"The story relies heavily on convenient coincidences (e.g., the note with 'Marigold' written in red ink) rather than clever deductions or elaborate plot twists, which is a departure from more engaging detective fiction.\"\n    ]\n  },\n  \"empathy\": {\n    \"score\": 6,\n    \"justification\": \"The story attempts to convey character emotions and reactions through dialogue, but they are often brief and lack depth. For instance, when Hercule Poirot is informed of the lawyer's death, his response is simply 'Yes, I see that.' Similarly, when Inspector Japp says 'Good work, Poirot,' Poirot replies with a simple 'Yes.' The story also fails to provide sufficient emotional context for some characters' motivations. For example, why did Robert Langley poison the lawyer and take the hat? What was his motive?\",\n    \"issues\": [\n      \"Some character emotions are not believably conveyed (e.g., Poirot's reactions seem too detached).\"\n    ]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5003,
+    "timestamp": "2025-11-03T14:49:38.299624Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_2b1e3ae8",
+    "metrics_evaluated": [
+      "surprise",
+      "engagement",
+      "complexity"
+    ],
+    "results": {
+      "surprise": {
+        "score": 2.0,
+        "justification": "The story follows a very predictable and linear structure, with no real twists or surprises. The killer's identity is revealed in the final event, but it is telegraphed from several events earlier.",
+        "issues": [
+          "Lack of plot twist",
+          "Predictable ending"
+        ]
+      },
+      "engagement": {
+        "score": 4.0,
+        "justification": "The story maintains some interest through its straightforward and repetitive structure, but it lacks narrative hooks to keep the reader engaged. The pacing is slow, and the tension builds very slowly.",
+        "issues": [
+          "Lack of narrative hooks",
+          "Slow pace"
+        ]
+      },
+      "complexity": {
+        "score": 1.0,
+        "justification": "The story has almost no depth or complexity. The world-building is minimal, the plot is straightforward and lacks sophistication, and the characters are underdeveloped.",
+        "issues": [
+          "Lack of world-building",
+          "Underdeveloped characters"
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{\n  \"surprise\": {\n    \"score\": 2,\n    \"justification\": \"The story follows a very predictable and linear structure, with no real twists or surprises. The killer's identity is revealed in the final event, but it is telegraphed from several events earlier.\",\n    \"issues\": [\n      \"Lack of plot twist\",\n      \"Predictable ending\"\n    ]\n  },\n  \"engagement\": {\n    \"score\": 4,\n    \"justification\": \"The story maintains some interest through its straightforward and repetitive structure, but it lacks narrative hooks to keep the reader engaged. The pacing is slow, and the tension builds very slowly.\",\n    \"issues\": [\n      \"Lack of narrative hooks\",\n      \"Slow pace\"\n    ]\n  },\n  \"complexity\": {\n    \"score\": 1,\n    \"justification\": \"The story has almost no depth or complexity. The world-building is minimal, the plot is straightforward and lacks sophistication, and the characters are underdeveloped.\",\n    \"issues\": [\n      \"Lack of world-building\",\n      \"Underdeveloped characters\"\n    ]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5003,
+    "timestamp": "2025-11-03T14:49:41.389908Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_g4_fewshot",
+    "metrics_evaluated": [
+      "surprise",
+      "engagement",
+      "complexity"
+    ],
+    "results": {
+      "surprise": {
+        "score": 3.0,
+        "justification": "Poorly telegraphed and predictable conclusion. The main suspect, Robert Langley, is revealed too early in the story, making his eventual confession unsurprising.",
+        "issues": [
+          "Predictable culprit",
+          "Too much setup for an obvious reveal",
+          "Lack of clever misdirection"
+        ]
+      },
+      "engagement": {
+        "score": 4.0,
+        "justification": "While the story has a decent pace and some questions raised, the lack of tension or suspense is notable. The reader is not invested in the outcome due to the straightforward and obvious clues.",
+        "issues": [
+          "Too much repetition in dialogue",
+          "No real mystery or hook to keep the reader engaged",
+          "Pacing issues"
+        ]
+      },
+      "complexity": {
+        "score": 2.0,
+        "justification": "The story lacks depth in its plot, character development, and setting. The characters' backgrounds are not explored, and there is no meaningful world-building beyond the Roman Theatre.",
+        "issues": [
+          "Underdeveloped characters",
+          "No meaningful subplot or secondary mystery to enhance complexity",
+          "Too straightforward a narrative"
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{ \n  \"surprise\": { \n    \"score\": 3,\n    \"justification\": \"Poorly telegraphed and predictable conclusion. The main suspect, Robert Langley, is revealed too early in the story, making his eventual confession unsurprising.\",\n    \"issues\": [\"Predictable culprit\", \"Too much setup for an obvious reveal\", \"Lack of clever misdirection\"]\n  },\n  \"engagement\": {\n    \"score\": 4,\n    \"justification\": \"While the story has a decent pace and some questions raised, the lack of tension or suspense is notable. The reader is not invested in the outcome due to the straightforward and obvious clues.\",\n    \"issues\": [\"Too much repetition in dialogue\", \"No real mystery or hook to keep the reader engaged\", \"Pacing issues\"]\n  },\n  \"complexity\": {\n    \"score\": 2,\n    \"justification\": \"The story lacks depth in its plot, character development, and setting. The characters' backgrounds are not explored, and there is no meaningful world-building beyond the Roman Theatre.\",\n    \"issues\": [\"Underdeveloped characters\", \"No meaningful subplot or secondary mystery to enhance complexity\", \"Too straightforward a narrative\"]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  },
+  {
+    "story_id": 5003,
+    "timestamp": "2025-11-03T14:49:44.751588Z",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "prompt_uid": "prompt_g4_cot",
+    "metrics_evaluated": [
+      "surprise",
+      "engagement",
+      "complexity"
+    ],
+    "results": {
+      "surprise": {
+        "score": 4.0,
+        "justification": "The story has some predictable elements, such as the discovery of the note and the eventual revelation of the killer's identity. However, the twist about the hat being taken on purpose to confuse people adds a layer of surprise. The solution is relatively straightforward and lacks subtlety.",
+        "issues": [
+          "Predictable plot",
+          "Lack of subtlety in the solution"
+        ]
+      },
+      "engagement": {
+        "score": 6.0,
+        "justification": "The story has some engaging elements, such as Hercule Poirot's investigation and the eventual revelation of the killer's identity. However, the pacing is somewhat slow, and the narrative lacks tension or suspense. The characters are not well-developed, which makes it difficult to become invested in their outcomes.",
+        "issues": [
+          "Slow pacing",
+          "Lack of character development"
+        ]
+      },
+      "complexity": {
+        "score": 5.0,
+        "justification": "The story has some basic elements of complexity, such as a mystery to be solved and multiple clues to follow. However, the world-building is minimal, and the setting is not particularly well-developed. The plot structure is relatively straightforward, and there are no significant thematic layers.",
+        "issues": [
+          "Limited world-building",
+          "Simple plot structure"
+        ]
+      }
+    },
+    "invalid_responses": 0,
+    "notes": [],
+    "llm_raw_response": "{ \n  \"surprise\": {\n    \"score\": 4,\n    \"justification\": \"The story has some predictable elements, such as the discovery of the note and the eventual revelation of the killer's identity. However, the twist about the hat being taken on purpose to confuse people adds a layer of surprise. The solution is relatively straightforward and lacks subtlety.\",\n    \"issues\": [\"Predictable plot\", \"Lack of subtlety in the solution\"]\n  },\n  \"engagement\": {\n    \"score\": 6,\n    \"justification\": \"The story has some engaging elements, such as Hercule Poirot's investigation and the eventual revelation of the killer's identity. However, the pacing is somewhat slow, and the narrative lacks tension or suspense. The characters are not well-developed, which makes it difficult to become invested in their outcomes.\",\n    \"issues\": [\"Slow pacing\", \"Lack of character development\"]\n  },\n  \"complexity\": {\n    \"score\": 5,\n    \"justification\": \"The story has some basic elements of complexity, such as a mystery to be solved and multiple clues to follow. However, the world-building is minimal, and the setting is not particularly well-developed. The plot structure is relatively straightforward, and there are no significant thematic layers.\",\n    \"issues\": [\"Limited world-building\", \"Simple plot structure\"]\n  }\n}",
+    "error": null,
+    "attempts": 1
+  }
+]
